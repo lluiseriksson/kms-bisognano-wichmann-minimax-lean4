@@ -1,0 +1,40 @@
+name: Verify M4 Paper 12 (AST=0,0,0 + 85-dps + pytest + REAL Lean 4.36.0 lake build)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify-all-layers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python test dependencies
+        run: pip install mpmath pytest
+
+      - name: Layer 1 - AST=(0,0,0) exact-rational verifier
+        run: python3 -I -O -W error src/verify_zero_float.py
+
+      - name: Layer 2 - 85-dps strict mpmath.iv certification
+        run: python3 -W error src/hp_certify.py
+
+      - name: Layer 2 - pytest -W error regression & negative-control suite
+        run: pytest -W error -v tests/
+
+      - name: Layer 3 - Install elan and Lean 4.36.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Layer 3 - REAL Lean 4.36.0 lake build (--wfail) + axiom audit
+        run: bash lean/run_lean_checks.sh
+
+      - name: Layer 4 - LaTeX em-dash hygiene check
+        run: |
+          python3 -c 's=open("paper/main.tex",encoding="utf-8").read(); assert "---" not in s and "\u2014" not in s; print("PASS: 0 em-dashes")'

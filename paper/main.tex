@@ -1,0 +1,933 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xurl}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=green!45!black,
+  urlcolor=blue!60!black,
+  pdftitle={Exact Minimax Theory of Physical KMS and Bisognano-Wichmann Analytic Continuation},
+  pdfauthor={Lluis Eriksson}
+]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\DD}{\mathbb{D}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\fM}{\mathfrak{M}}
+\newcommand{\Cl}{\operatorname{Cl}_2}
+\newcommand{\cd}{\operatorname{cd}}
+\newcommand{\cn}{\operatorname{cn}}
+\newcommand{\dn}{\operatorname{dn}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\arsinh}{\operatorname{arsinh}}
+\newcommand{\sn}{\operatorname{sn}}
+\newcommand{\TV}{\mathrm{TV}}
+
+\title{\textbf{Exact Minimax Theory of Physical KMS and Bisognano--Wichmann Analytic Continuation:\\Conformal Zolotarev Persistence, Modular-Nuclearity Phase Transitions, and Discrete-Lattice Thresholds}}
+
+\author{Lluis Eriksson\\[4pt]
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+
+\date{December 16, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We develop a unified minimax theory for the analytic continuation of physical Kubo--Martin--Schwinger (KMS) and Bisognano--Wichmann correlators $f(z) = \int_\Sigma e^{-(z-\beta/2)\omega}\,d\mu(\omega)$ on the analyticity strip $S_\beta = \{0 < \operatorname{Re} z < \beta\}$ from noisy Euclidean data on a UV-cut arc $[\theta_0, \beta - \theta_0]$ or discrete $N$-node lattice grid $E_N \subset [\theta_0, \beta - \theta_0]$ to real-time modular-boost smears $\int_\RR \varphi(s) f(\frac{\beta}{2}+is)\,ds$ and spectral functionals $\int_\Sigma \widehat{\varphi}(\omega)\,d\mu(\omega)$. Centered on a single mathematical object, the physical minimax modulus of continuity $\cM_W(\varphi; E, \varepsilon, M_0)$ inside the positive-definite spectral cone $\cK_W(\beta, M_0; \Sigma)$, we establish four interlocking theorems forming one deductive chain.
+First (Theorem~\ref{thm:duality}), specializing infinite-dimensional Fenchel--Rockafellar duality and Micchelli--Rivlin--Donoho optimal recovery to $\cK_W(\beta, M_0; \Sigma)$ yields a zero-gap primal--dual identity governed by the asymmetric oscillation seminorm $\cW_W(g) = \sup_\Sigma (g/W)_+ + \sup_\Sigma (-g/W)_+$, showing that affine Backus--Gilbert / Hansen--Lupo--Tantalo linear recovery attains the minimax risk among all nonlinear estimators (while homogeneous linear recovery incurs a factor up to $2$, attained in the large-noise regime $\varepsilon \ge 2M_0$ on general $\cK_W$ and $\varepsilon \ge M_0$ on the even subcone $\cK_W^{\mathrm{even}}$).
+Second (Theorem~\ref{thm:zolotarev}), we construct degree-$2m$ widened-strip Zolotarev--Jacobi Blaschke products $B_{2m,\delta}(z)$ satisfying the finite-$m$ modular equioscillation $\max_{[\theta_0,\beta-\theta_0]} |B_{2m}| = \vartheta_2(0, R_{\theta_0}^{8m})/\vartheta_3(0, R_{\theta_0}^{8m}) < 2 R_{\theta_0}^{2m}$, an annulus infinite-product factorization proving $B_{2m}(\frac{\beta}{2}+is) > R_{\theta_0}^{2m\,\omega_{\theta_0}(\frac{\beta}{2}+is)}$ for all $m \ge 1$ and $s \in \RR$, and a uniform Plancherel KMS total-variation norm bound $O(\delta^{-1/2}\ln^{1/2}(m/(1-a_\delta^2)))$. This proves that spectral positivity alone never improves the Hardy-space conformal H\"older exponent $\omega_{\theta_0}(\frac{\beta}{2}+iS)$ at any rapidity $S \in \RR$ (down to zero UV cutoff $\theta_0 = 0$, where $\omega_0(\frac{\beta}{2}+iS) = \frac{4}{\pi}\arctan(e^{-\pi|S|/\beta})$), yields sharp asymptotics for compact, stretched-exponential, and exponential smears alongside a two-sided double-logarithmic bracket for polynomial tails, and establishes an upper-versus-lower exponential separation between one-sided Osterwalder--Schrader ($\le 4M_0\exp(-c_1 L^{2/3})$) and two-sided KMS ($\exp(-c(\ln L)^2)$) continuation on the same bounded Euclidean interval.
+Third (Theorem~\ref{thm:phase_diagram}), introducing Buchholz--D'Antoni--Longo modular-nuclearity weights $W_{p,a}(\omega) = \cosh(\frac{\beta\omega}{2}) e^{a|\omega|^p}$ ($p \in [1, \infty]$, $a > 0$) and real-time test functions $|\varphi(s)| \asymp e^{-c|s|^q}$ ($q \in (0, \infty]$), we determine the $(p, q)$ phase diagram across the H\"older-conjugate hyperbola $\frac{1}{p} + \frac{1}{q} = 1$: Phase~I ($p=1$) is double-logarithmic with strip-widening amplification $(1+2a/\beta)^q$; Phase~II ($1 < p < \infty$, $q < p^* = \frac{p}{p-1}$) obeys stretched-exponential scaling with log-log exponent $\lim_{\varepsilon\downarrow 0} \frac{\ln(-\ln\cM)}{\ln L} = \frac{q}{p^*}$ (proved via globally real-time non-negative Gaussian, self-convolved regularized, and infinite-sinc witnesses for all real $p \in (1,\infty)$); Phase~III ($q = p^*$, including Gaussian-on-Gaussian $p=q=2$) obeys $-\ln\cM = \Theta(L/\ln L)$, defeating all power-law H\"older rates; and Phase~IV ($q > p^*$, including compact spectral support $p=\infty$) exhibits the universal H\"older exponent $\lim_{\varepsilon\downarrow 0} \frac{\ln\cM}{\ln\varepsilon} = 1 - \frac{p^*}{q} = 1 - \frac{p}{(p-1)q}$, independent of $a, c, \beta, \theta_0$ (specializing to $\frac{1}{2}$ for compact spectra with Gaussian smears).
+Fourth (Theorem~\ref{thm:lattice_runge}), on discrete $N$-node Euclidean grids $E_N \subset [\theta_0, \beta-\theta_0]$, Zolotarev--Jacobi nodes uniquely minimize the zero-noise discretization factor $\delta_{\mathrm{disc}}(E_N; \theta_0)$ over all $2m$-node grids (asymmetric included), with uniform $\delta = 1/m$ physical separation $\Omega((m\ln m)^{-1/2} R_{\theta_0}^{2m\omega})$, whereas uniform lattice grids suffer a closed-form Clausen--Catalan Runge penalty $\gamma_{\mathrm{unif}}(\theta_0) = (\Cl(2\tilde\theta_0) + \Cl(\pi - 2\tilde\theta_0))/(\pi - 2\tilde\theta_0)$ with self-dual ratio $\rho_{\mathrm{Runge}}(\frac{\beta}{4}) = \frac{\pi^2}{8G} \approx 1.346885$ and continuum blowup $\rho_{\mathrm{Runge}}(\theta_0) \sim \pi^3 / (8\tilde\theta_0 \ln(4/\tilde\theta_0)\ln(e/\tilde\theta_0))$ as $\theta_0 \downarrow 0$.
+Algebraic, combinatorial, and rational-enclosure cores are certified across four verification layers, including an \texttt{AST=(0,0,0)} exact-rational checker, 85-dps \texttt{mpmath.iv} certification, and 31 pure-\texttt{Init} Lean~4.36.0 theorems strictly inside $\{\texttt{propext}, \texttt{Quot.sound}\}$ with zero \texttt{Classical.choice} and zero \texttt{sorry}. Companion MIT repository: \url{https://github.com/lluiseriksson/kms-bisognano-wichmann-minimax-lean4}.
+\end{abstract}
+
+\section{Introduction and Main Deductive Chain}
+\label{sec:intro}
+
+The analytic continuation from Euclidean signature to Lorentzian real time lies at the heart of constructive quantum field theory, algebraic quantum field theory, and lattice gauge theory. In the Osterwalder--Schrader (OS) framework~\cite{OsterwalderSchrader1973,OsterwalderSchrader1975}, reflection positivity of Euclidean Schwinger functions yields a positive Hamiltonian $H \ge 0$ and a one-sided Laplace representation on the right half-plane $\CC_+ = \{\operatorname{Re} z > 0\}$. By contrast, both thermal equilibrium states at inverse temperature $\beta > 0$ and vacuum Rindler-wedge modular flows governed by the Bisognano--Wichmann theorem~\cite{BisognanoWichmann1975,FrohlichOsterwalderSeiler1983,KleinLandau1981} live on a \emph{finite} analyticity strip
+\[
+  S_\beta := \{z \in \CC : 0 < \operatorname{Re} z < \beta\}
+\]
+(with $\beta = 2\pi$ for the full Bisognano--Wichmann modular two-point function $\langle A\Omega, \Delta_W^{z/(2\pi)} A\Omega\rangle$ analytic on $0 < \operatorname{Re} z < 2\pi$ with the opposite wedge at the midpoint $\operatorname{Re} z = \pi$, or equivalently $\beta = \pi$ under the half-angle rescaling $z \mapsto z/2$; and $\beta = 1/T$ for thermal KMS correlators in Euclidean imaginary time $\tau \in (0, \beta)$). On $S_\beta$, physical two-point functions do not merely belong to the bounded Hardy ball $H^\infty(S_\beta)$; spectral positivity confines them to the \emph{physical KMS positive-definite cone}
+\begin{equation}
+\label{eq:kms_cone_def}
+  \cK_W(\beta, M_0; \Sigma) := \left\{ f(z) = \int_\Sigma e^{-(z - \beta/2)\omega}\,d\mu(\omega) \;:\; \mu \in \fM_+(\Sigma),\; \int_\Sigma W(\omega)\,d\mu(\omega) \le M_0 \right\},
+\end{equation}
+where $\Sigma \subset \RR$ is a closed nonempty spectral support and $W : \Sigma \to [1, \infty)$ is a continuous weight satisfying $W(\omega) \ge \cosh(\frac{\beta\omega}{2})$ for all $\omega \in \Sigma$. For the baseline symmetric KMS / Bisognano--Wichmann cone $\cK_{\mathrm{KMS}}(\beta, M_0) := \cK_{W_0}^{\mathrm{even}}(\beta, M_0; \RR)$, we take $\Sigma = \RR$ and $W_0(\omega) = \cosh(\frac{\beta\omega}{2})$, with even positive Borel measures $\mu$ so that $f(\frac{\beta}{2} + w) = \int_\RR \cosh(w\omega)\,d\mu(\omega)$ is real and even on the Euclidean axis $w = \theta - \frac{\beta}{2} \in (-\frac{\beta}{2}, \frac{\beta}{2})$ and satisfies $|f(z)| \le M_0$ throughout $\overline{S_\beta}$. (Asymmetric or charged KMS correlators are covered by~\eqref{eq:kms_cone_def} without restricting $\mu$ to be even, in which case $|f(z)| \le 2M_0$ on $\overline{S_\beta}$ since $e^{\beta|\omega|/2} \le 2\cosh(\frac{\beta\omega}{2})$.)
+
+In both constructive continuum reconstruction and lattice Monte Carlo spectral extraction~\cite{EpsteinSchotland2008,HansenLupoTantalo2019,Trefethen2020,FeiYehGull2021,HuangGullLin2023}, a correlator $f \in \cK_W(\beta, M_0; \Sigma)$ is accessible only up to uniform error $\varepsilon > 0$ on a compact Euclidean observation set $E \subset [0, \beta]$ (either a UV-cut Euclidean arc $E = [\theta_0, \beta - \theta_0]$ with $0 \le \theta_0 < \beta/2$ or a discrete $N$-node lattice grid $E_N = \{\theta_1, \dots, \theta_N\} \subset [\theta_0, \beta - \theta_0]$), and one seeks to reconstruct a real-time smeared observable
+\begin{equation}
+\label{eq:target_functional}
+  L_\varphi(f) := \int_{-\infty}^\infty \varphi(s)\, f\!\left(\frac{\beta}{2} + is\right) ds = \int_\Sigma \widehat{\varphi}(\omega)\,d\mu(\omega), \qquad \widehat{\varphi}(\omega) := \int_{-\infty}^\infty \varphi(s)\, e^{-is\omega}\,ds,
+\end{equation}
+or a pointwise real-time evaluation $f(\frac{\beta}{2} + iS)$. The fundamental information-theoretic limit of this inverse problem is the \emph{physical KMS minimax modulus of continuity}:
+\begin{equation}
+\label{eq:minimax_modulus}
+  \cM_W(\varphi; E, \varepsilon, M_0) := \sup_{\substack{f_1, f_2 \in \cK_W(\beta, M_0; \Sigma) \\ \|f_1 - f_2\|_{C(E)} \le \varepsilon}} \bigl|L_\varphi(f_1) - L_\varphi(f_2)\bigr|.
+\end{equation}
+
+This monograph develops the complete, sharp minimax theory of~\eqref{eq:minimax_modulus} as a single ascending deductive chain resolving four foundational questions:
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+  \item \textbf{Linear versus nonlinear optimality (Section~\ref{sec:duality}, Theorem~\ref{thm:duality}):} Can nonlinear positivity-enforcing reconstruction methods (such as Nevanlinna--Pick interpolation, maximum entropy, or Bayesian inference) outperform optimal linear Backus--Gilbert / Hansen--Lupo--Tantalo estimators in worst-case minimax error over $\cK_W$? Specializing classical optimal-recovery duality~\cite{Rockafellar1970,EkelandTemam1999,MicchelliRivlin1977,Donoho1994} to $\cK_W$, we establish zero-gap Fenchel--Rockafellar duality on $C(E)$, prove that the exact minimax risk over \emph{all} nonlinear estimators equals $\frac{1}{2}\cM_W(\varphi; E, 2\varepsilon, M_0)$ and is attained by an explicit \emph{affine} linear estimator governed by the asymmetric oscillation seminorm $\cW_W(g) = \sup_\Sigma (g/W)_+ + \sup_\Sigma (-g/W)_+$, and characterize the sharp factor-of-$2$ penalty of homogeneous linear estimators.
+  \item \textbf{Does spectral positivity alone beat Hardy-space instability? (Section~\ref{sec:zolotarev}, Theorem~\ref{thm:zolotarev}):} In a companion multi-topic study~\cite{ErikssonM4Paper11}, a widened-strip monomial $u_\delta(z)^p$ showed that the universal Gaussian double-logarithmic rate $\frac{1}{2\sigma^2}$ survives inside $\cK_{\mathrm{KMS}}(M_0)$, but $u_\delta(z)^p$ is strictly suboptimal pointwise and fails to capture the true conformal capacity of $S_\beta \setminus [\theta_0, \beta-\theta_0]$. Here we replace the monomial by degree-$2m$ widened-strip \emph{Zolotarev--Jacobi Blaschke products} $B_{2m,\delta}(z)$ and prove an exact finite-$m$ annulus infinite-product identity giving $B_{2m}(\frac{\beta}{2}+is) > R_{\theta_0}^{2m\,\omega_{\theta_0}(\frac{\beta}{2}+is)}$ together with an upgraded $O(\delta^{-1/2}\ln^{1/2}(m/(1-a_\delta^2)))$ Plancherel KMS norm bound. This resolves pointwise persistence across every $\theta_0 \in [0, \beta/2)$ (including zero UV cutoff $\theta_0 = 0$), establishes sharp asymptotics for compact, stretched-exponential, and exponential smears alongside a double-logarithmic bracket for polynomial tails, and proves an exponential upper-vs-lower separation between one-sided OS and two-sided KMS continuation on the same bounded Euclidean interval.
+  \item \textbf{When and how does modular nuclearity break the barrier? (Section~\ref{sec:phase_diagram}, Theorem~\ref{thm:phase_diagram}):} Introducing Buchholz--D'Antoni--Longo modular-nuclearity weights $W_{p,a}(\omega) = \cosh(\frac{\beta\omega}{2}) e^{a|\omega|^p}$ ($p \in [1, \infty]$, $a > 0$)~\cite{BuchholzWichmann1986,BuchholzDAntoniLongo1990}, we determine the complete $(p, q)$ phase diagram for real-time test functions $|\varphi(s)| \asymp e^{-c|s|^q}$ ($q \in (0, \infty]$). A sharp phase boundary emerges along the H\"older-conjugate hyperbola $\frac{1}{p} + \frac{1}{q} = 1$: Phase~I ($p=1$) remains double-logarithmic; Phase~II ($1 < p < \infty$, $q < p^* = \frac{p}{p-1}$) obeys stretched-exponential decay with exact log-log exponent $q/p^*$ (proved via globally real-time non-negative Gaussian, self-convolved regularized, and infinite-sinc witnesses for all real $p \in (1, \infty)$); Phase~III ($q = p^*$, including Gaussian nuclearity paired with Gaussian smears $p=q=2$) obeys $-\ln\cM = \Theta(L/\ln L)$ and strictly defeats every power-law H\"older bound $\varepsilon^\alpha$; and Phase~IV ($q > p^*$) crosses into power-law H\"older stability with the exact universal exponent $\alpha(p, q) = 1 - \frac{p^*}{q} = 1 - \frac{p}{(p-1)q}$, independent of $a, c, \beta, \theta_0$ (proved via Chebyshev--Bernstein--Walsh mode splitting and order-$2n$ binomial finite-difference spectral witnesses).
+  \item \textbf{Discrete Euclidean lattice grids and the Clausen--Catalan Runge penalty (Section~\ref{sec:lattice_runge}, Theorem~\ref{thm:lattice_runge}):} Applying our Zolotarev--Jacobi machinery to discrete $N$-node grids $E_N \subset [\theta_0, \beta-\theta_0]$, we prove the exact zero-noise discretization-vs-noise matching scale $N_{\mathrm{crit}}^{\mathrm{Zol}}(\varepsilon; \theta_0) = \frac{2K(\cos\tilde\theta_0)}{\pi K(\sin\tilde\theta_0)}\ln\frac{2M_0}{\varepsilon}$ for Zolotarev--Jacobi nodes (with uniform $\delta = 1/m$ physical separation $\Omega((m\ln m)^{-1/2} R_{\theta_0}^{2m\omega})$), derive the exact closed-form uniform-grid Runge exponent $\gamma_{\mathrm{unif}}(\theta_0) = (\Cl(2\tilde\theta_0) + \Cl(\pi - 2\tilde\theta_0))/(\pi - 2\tilde\theta_0)$, prove the self-dual Catalan ratio $\rho_{\mathrm{Runge}}(\frac{\beta}{4}) = \frac{\pi^2}{8G} \approx 1.346885$, and establish the second-order continuum blowup $\rho_{\mathrm{Runge}}(\theta_0) \sim \pi^3 /\allowbreak (8\tilde\theta_0 \ln(4/\tilde\theta_0)\ln(e/\tilde\theta_0))$ as $\theta_0 \downarrow 0$.
+\end{enumerate}
+
+\paragraph{Honest scope, attribution, and AI-assisted verification.}
+Classical pillars (Fenchel--Rockafellar duality~\cite{Rockafellar1970}, Micchelli--Rivlin--Donoho optimal recovery~\cite{MicchelliRivlin1977,Donoho1994}, Zolotarev's rational approximation problem~\cite{Zolotarev1877,Akhiezer1990}, Gr\"otzsch uniformization~\cite{Grotzsch1928,Ahlfors1973}, Morgan's uncertainty principle~\cite{Morgan1934,GelfandShilov1968}, and Buchholz--Wichmann / Buchholz--D'Antoni--Longo nuclearity~\cite{BuchholzWichmann1986,BuchholzDAntoniLongo1990}) are explicitly credited wherever used. Our results characterize sharp information-theoretic reconstruction limits for two-point KMS and modular correlators; they do not construct interacting four-dimensional Yang--Mills theory or prove a mass gap. The companion pure-\texttt{Init} Lean~4.36.0 library (\texttt{KMSMinimax12}) formally verifies 31 algebraic, combinatorial, and rational-enclosure cores strictly inside $\{\texttt{propext}, \texttt{Quot.sound}\}$ (zero \texttt{Classical.choice}, zero \texttt{sorry}); the infinite-dimensional complex-analytic, contour-integration, and elliptic-function arguments are proved in full in the manuscript text and numerically cross-checked to 85-dps interval precision in \texttt{src/hp\_certify.py}. This research was directed by the author using Google Antigravity for symbolic exploration, formal proof engineering, and multi-layer verification, with every proof and numerical artifact independently audited.
+
+\section{Primal--Dual Exact Equivalence and Affine Recovery on \texorpdfstring{$\cK_W$}{K\_W}}
+\label{sec:duality}
+
+Let $\beta > 0$, let $\Sigma \subset \RR$ be closed and nonempty, and let $W : \Sigma \to [1, \infty)$ be continuous with $W(\omega) \ge \cosh(\frac{\beta\omega}{2})$ on $\Sigma$. Let $E \subset [0, \beta]$ be a compact nonempty Euclidean observation set, and let $\psi : \Sigma \to \RR$ be continuous with $\psi/W \in C_b(\Sigma)$ (for $\varphi \in L^1(\RR)$ with $\widehat{\varphi}|_\Sigma$ real-valued, $\psi = \widehat{\varphi}$ obeys $|\psi(\omega)/W(\omega)| \le \|\varphi\|_{L^1}\sech(\frac{\beta\omega}{2})$). Define the bounded evaluation operator $\cL_E : \fM_W(\Sigma) \to C(E)$ on signed Borel measures $\nu$ with $\|\nu\|_W := \int_\Sigma W(\omega)\,d|\nu|(\omega) < \infty$ by
+\[
+  (\cL_E \nu)(\theta) := \int_\Sigma e^{-(\theta - \beta/2)\omega}\,d\nu(\omega), \qquad \theta \in E,
+\]
+and its formal adjoint $(\cL_E^* \eta)(\omega) := \int_E e^{-(\theta - \beta/2)\omega}\,d\eta(\theta)$ for signed Radon measures $\eta \in \fM(E) \cong C(E)^*$ with total-variation norm $\|\eta\|_\TV$. On the even symmetric subcone $\cK_W^{\mathrm{even}}(\beta, M_0; \Sigma)$ (when $\Sigma = -\Sigma$, $W$ and $\psi$ are even, and $E$ is symmetric about $\frac{\beta}{2}$), $e^{-(\theta-\beta/2)\omega}$ is replaced identically by $\cosh((\theta-\beta/2)\omega)$ and $\eta$ may be restricted to even measures without changing any identity below. For any function $g : \Sigma \to \RR$ with $g/W$ bounded, define the \emph{asymmetric $W$-oscillation seminorm}
+\begin{equation}
+\label{eq:osc_seminorm}
+  \cW_W(g) := \sup_{\omega \in \Sigma} \left(\frac{g(\omega)}{W(\omega)}\right)_+ + \sup_{\omega \in \Sigma} \left(\frac{-g(\omega)}{W(\omega)}\right)_+,
+\end{equation}
+where $x_+ := \max(x, 0)$. For noisy observations $y = f|_E + \xi$ in the space $B_b(E)$ of bounded Borel functions on $E$ with $\|\xi\|_\infty := \sup_{\theta \in E} |\xi(\theta)| \le \varepsilon$, define the worst-case minimax risks over all (possibly nonlinear) estimators $\widehat{T} : B_b(E) \to \RR$, over affine linear estimators $\widehat{T}_{\mathrm{aff}}(y) = \int_E y\,d\eta + c_0$, and over homogeneous linear estimators $\widehat{T}_{\mathrm{lin}}(y) = \int_E y\,d\eta$:
+\[
+  \cR_{\mathrm{nonlin}} := \inf_{\widehat{T}} \sup_{\substack{f \in \cK_W \\ \|\xi\|_\infty \le \varepsilon}} \bigl|\widehat{T}(f|_E + \xi) - L_\psi(f)\bigr|, \qquad
+  \cR_{\mathrm{aff}} := \inf_{\eta, c_0} \sup_{\substack{f \in \cK_W \\ \|\xi\|_\infty \le \varepsilon}} \bigl|\widehat{T}_{\mathrm{aff}}(f|_E + \xi) - L_\psi(f)\bigr|,
+\]
+and analogously $\cR_{\mathrm{lin}}$ with $c_0 = 0$.
+
+\begin{theorem}[Exact Primal--Dual Minimax Identity and Affine Recovery on $\cK_W$]
+\label{thm:duality}
+For every $\beta > 0$, $M_0 > 0$, $\varepsilon > 0$, compact $E \subset [0, \beta]$, closed $\Sigma \subset \RR$, continuous $W \ge \cosh(\frac{\beta\omega}{2})$, and continuous $\psi$ with $\psi/W \in C_b(\Sigma)$:
+\begin{enumerate}[label=(\alph*), leftmargin=2em]
+  \item \textbf{Zero-gap Fenchel--Rockafellar duality:} The primal KMS minimax modulus~\eqref{eq:minimax_modulus} satisfies the exact identity
+  \begin{equation}
+  \label{eq:primal_dual_exact}
+    \cM_W(\psi; E, \varepsilon, M_0) = \min_{\eta \in \fM(E)} \Bigl[ \varepsilon \|\eta\|_\TV + M_0\,\cW_W\bigl(\psi - \cL_E^*\eta\bigr) \Bigr],
+  \end{equation}
+  where the minimum over $\fM(E)$ is attained (even when $\Sigma$ is non-compact and $0 \in E$).
+  \item \textbf{Exact minimax optimality of affine linear recovery and factor-$2$ separation:} Over all nonlinear estimators $\widehat{T} : B_b(E) \to \RR$,
+  \begin{equation}
+  \label{eq:affine_optimal}
+    \cR_{\mathrm{nonlin}}(\psi; E, \varepsilon, M_0) = \cR_{\mathrm{aff}}(\psi; E, \varepsilon, M_0) = \frac{1}{2}\,\cM_W(\psi; E, 2\varepsilon, M_0),
+  \end{equation}
+  attained explicitly by $\widehat{T}_{\mathrm{aff}}^*(y) = \int_E y\,d\eta_* + \frac{M_0}{2}(u_+(\eta_*) - u_-(\eta_*))$, where $\eta_*$ attains~\eqref{eq:primal_dual_exact} at tolerance $2\varepsilon$ and $u_\pm(\eta) := \sup_\Sigma (\pm(\psi - \cL_E^*\eta)/W)_+$. In contrast, homogeneous linear estimators obey
+  \begin{equation}
+  \label{eq:homog_factor2}
+    \cR_{\mathrm{aff}}(\psi; E, \varepsilon, M_0) \le \cR_{\mathrm{lin}}(\psi; E, \varepsilon, M_0) \le 2\,\cR_{\mathrm{aff}}(\psi; E, \varepsilon, M_0),
+  \end{equation}
+  and the factor $2$ is attained in the large-noise (uninformative) regime: whenever $\psi \ge 0$ with $\sup_\Sigma (\psi/W) > 0$, $\cR_{\mathrm{lin}} = 2\,\cR_{\mathrm{aff}}$ holds for all $\varepsilon \ge 2M_0$ on general $\cK_W(\beta, M_0; \Sigma)$, and for all $\varepsilon \ge M_0$ on the even subcone $\cK_W^{\mathrm{even}}(\beta, M_0; \Sigma)$ (or whenever $W(\omega) \ge e^{\beta|\omega|/2}$), where the trivial constant estimator is minimax optimal.
+  \item \textbf{Finite-support atomic extremality on discrete grids:} If $E = E_N = \{\theta_1, \dots, \theta_N\} \subset (0, \beta)$ is finite and $\psi/W \in C_0(\Sigma)$, then the primal supremum~\eqref{eq:minimax_modulus} is attained by a pair $(f_1^*, f_2^*)$ whose spectral measures $\mu_1^*, \mu_2^*$ are finite atomic measures supported on at most $N + 2$ total frequencies in $\Sigma$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part (a).} Writing $d\tilde{\mu}_j := W\,d\mu_j \in \fM_+(\Sigma)$ with $\tilde{\mu}_j(\Sigma) \le M_0$ ($j = 1, 2$) and setting $K_\theta(\omega) := e^{-(\theta-\beta/2)\omega}/W(\omega)$, note that for $\theta \in [0, \beta]$, $0 < K_\theta(\omega) \le e^{\beta|\omega|/2}/\cosh(\frac{\beta\omega}{2}) < 2$ on general $\cK_W$ (and $0 < K_\theta^{\mathrm{even}}(\omega) = \cosh((\theta-\beta/2)\omega)/W(\omega) \le 1$ on $\cK_W^{\mathrm{even}}$ or whenever $W(\omega) \ge e^{\beta|\omega|/2}$); by dominated convergence, $\cK_E\tilde{\nu} \in C(E)$ even when $0 \in E$ or $\beta \in E$. Any feasible pair $(f_1, f_2)$ in~\eqref{eq:minimax_modulus} and any $\eta \in \fM(E)$ satisfy
+\begin{align*}
+  L_\psi(f_1) - L_\psi(f_2)
+  &= \int_E (f_1 - f_2)(\theta)\,d\eta(\theta) + \int_\Sigma \frac{\psi - \cL_E^*\eta}{W}\,d\tilde{\mu}_1 - \int_\Sigma \frac{\psi - \cL_E^*\eta}{W}\,d\tilde{\mu}_2 \\
+  &\le \varepsilon \|\eta\|_\TV + M_0\,u_+(\eta) + M_0\,u_-(\eta) = \varepsilon \|\eta\|_\TV + M_0\,\cW_W(\psi - \cL_E^*\eta),
+\end{align*}
+whose finite-support algebraic core is certified in Lean~4 (\texttt{kms\_weak\_duality\_finite}). By symmetry $(f_1, f_2) \leftrightarrow (f_2, f_1)$, the same bound holds for $|L_\psi(f_1) - L_\psi(f_2)|$, proving weak duality.
+
+For strong duality and dual attainment without assuming compactness of $\Sigma$ or $K_\theta \in C_0(\Sigma)$, define the perturbation function $F : C(E) \to \RR \cup \{+\infty\}$ by
+\[
+  F(y) := \inf\left\{ -\int_\Sigma \frac{\psi}{W}\,d(\tilde{\mu}_1 - \tilde{\mu}_2) \;:\; \tilde{\mu}_j \in \fM_+(\Sigma),\; \tilde{\mu}_j(\Sigma) \le M_0,\; \|\cK_E(\tilde{\mu}_1 - \tilde{\mu}_2) - y\|_{C(E)} \le \varepsilon \right\},
+\]
+where $(\cK_E\tilde{\nu})(\theta) := \int_\Sigma K_\theta(\omega)\,d\tilde{\nu}(\omega)$. Since $\cK_E$ is linear and the feasible set is convex, $F$ is convex on $C(E)$. Moreover, $F(y) \ge -2 M_0 \|\psi/W\|_\infty > -\infty$ everywhere, and for every $y \in C(E)$ with $\|y\|_{C(E)} \le \varepsilon$, the zero pair $(0, 0)$ is feasible, yielding $F(y) \le 0$. Being convex and bounded above on the open ball $B_{C(E)}(0, \varepsilon)$ in the Banach space $C(E)$, $F$ is continuous at $y = 0$~\cite{Rockafellar1970,EkelandTemam1999}. By infinite-dimensional Fenchel--Rockafellar duality~\cite{EkelandTemam1999}, $F(0) = \max_{\eta \in C(E)^*} (-F^*(\eta))$, where the Fenchel conjugate $F^*(\eta) = \sup_{y \in C(E)} \{\langle \eta, y \rangle - F(y)\}$ evaluates directly by substituting $y = \cK_E(\tilde{\mu}_1 - \tilde{\mu}_2) + \zeta$ with $\|\zeta\|_{C(E)} \le \varepsilon$:
+\begin{align*}
+  F^*(\eta)
+  &= \sup_{\|\zeta\|_{C(E)} \le \varepsilon} \langle \eta, \zeta \rangle + \sup_{\tilde{\mu}_1(\Sigma) \le M_0} \int_\Sigma \frac{\psi + \cL_E^*\eta}{W}\,d\tilde{\mu}_1 + \sup_{\tilde{\mu}_2(\Sigma) \le M_0} \int_\Sigma \frac{-\psi - \cL_E^*\eta}{W}\,d\tilde{\mu}_2 \\
+  &= \varepsilon \|\eta\|_\TV + M_0\,\cW_W(\psi + \cL_E^*\eta).
+\end{align*}
+Replacing $\eta$ by $-\eta$ yields $-F(0) = \cM_W(\psi; E, \varepsilon, M_0) = \min_{\eta \in \fM(E)} [\varepsilon \|\eta\|_\TV + M_0\,\cW_W(\psi - \cL_E^*\eta)]$ with exact dual attainment.
+
+\emph{Part (b).} For any $f_1, f_2 \in \cK_W$ with $\|f_1 - f_2\|_{C(E)} \le 2\varepsilon$, the midpoint $y := \frac{1}{2}(f_1 + f_2)|_E \in C(E) \subset B_b(E)$ satisfies $\|y - f_j|_E\|_\infty \le \varepsilon$ ($j = 1, 2$), so every estimator $\widehat{T} : B_b(E) \to \RR$ incurs error at least $\frac{1}{2}|L_\psi(f_1) - L_\psi(f_2)|$ on at least one of $f_1, f_2$; taking the supremum gives $\cR_{\mathrm{nonlin}} \ge \frac{1}{2}\cM_W(\psi; E, 2\varepsilon, M_0)$~\cite{MicchelliRivlin1977,Donoho1994}. Conversely, let $\eta_*$ attain~\eqref{eq:primal_dual_exact} at tolerance $2\varepsilon$ and set $\widehat{T}_{\mathrm{aff}}^*(y) := \int_E y\,d\eta_* + \frac{M_0}{2}(u_+(\eta_*) - u_-(\eta_*))$. For any $f \in \cK_W$ (with normalized measure $\tilde{\mu} \ge 0$, $\tilde{\mu}(\Sigma) \le M_0$) and $\xi \in B_b(E)$ with $\|\xi\|_\infty \le \varepsilon$, the residual $x := \int_\Sigma \frac{\psi - \cL_E^*\eta_*}{W}\,d\tilde{\mu}$ lies in $[-M_0 u_-(\eta_*), M_0 u_+(\eta_*)]$, so midpoint centering (\texttt{affine\_midpoint\_error\_exact}) gives
+\[
+  \bigl|L_\psi(f) - \widehat{T}_{\mathrm{aff}}^*(f|_E + \xi)\bigr|
+  \le \varepsilon \|\eta_*\|_\TV + \frac{M_0}{2}\bigl(u_+(\eta_*) + u_-(\eta_*)\bigr)
+  = \frac{1}{2}\cM_W(\psi; E, 2\varepsilon, M_0),
+\]
+proving~\eqref{eq:affine_optimal}. For any homogeneous linear estimator $\widehat{T}_{\mathrm{lin}}(y) = \int_E y\,d\eta$, the worst-case risk over $f \in \cK_W$ and $\|\xi\|_\infty \le \varepsilon$ is $\varepsilon\|\eta\|_\TV + M_0\max(u_+(\eta), u_-(\eta))$, which yields~\eqref{eq:homog_factor2} via $\frac{1}{2}(u_+ + u_-) \le \max(u_+, u_-) \le u_+ + u_-$. Now set $\kappa_K := 2$ on general $\cK_W$ (where $K_\theta(\omega) < 2$, hence $|(\cL_E^*\eta)(\omega)/W(\omega)| \le 2\|\eta\|_\TV$ and $\|f\|_{C(E)} \le 2M_0$) and $\kappa_K := 1$ on $\cK_W^{\mathrm{even}}$ or whenever $W(\omega) \ge e^{\beta|\omega|/2}$ (where $K_\theta \le 1$, $|(\cL_E^*\eta)/W| \le \|\eta\|_\TV$, and $\|f\|_{C(E)} \le M_0$). When $\psi \ge 0$, $S := \sup_\Sigma(\psi/W) > 0$, and $\varepsilon \ge \kappa_K M_0$, every $\eta \in \fM(E)$ obeys
+\[
+  \varepsilon\|\eta\|_\TV + M_0 u_+(\eta) \ge \kappa_K M_0\|\eta\|_\TV + M_0\bigl(S - \kappa_K\|\eta\|_\TV\bigr)_+ \ge M_0 S,
+\]
+with equality at $\eta = 0$, so $\cR_{\mathrm{lin}} = M_0 S$. Meanwhile $\widehat{T}_{\mathrm{aff}} \equiv \frac{1}{2} M_0 S$ achieves $\cR_{\mathrm{aff}} = \frac{1}{2} M_0 S$ (matched by taking $f_2 = 0$ and $f_1 = M_0\delta_{\omega_k}/W(\omega_k)$ with $\psi(\omega_k)/W(\omega_k) \to S$, which satisfy $\|f_1 - f_2\|_{C(E)} \le \kappa_K M_0 \le \varepsilon < 2\varepsilon$), proving exact sharpness $\cR_{\mathrm{lin}} = 2\,\cR_{\mathrm{aff}}$ (\texttt{affine\_vs\_homogeneous\_factor\_two}). (Note that the factor $\kappa_K = 2$ on general asymmetric $\cK_W$ is indispensable: for $\beta = 2$, $M_0 = \varepsilon = 1$, $E = \{0.01\}$, $\Sigma = \{10\}$, $W = \psi = \cosh(10)$, we have $K_{0.01}(10) = e^{9.9}/\cosh(10) \approx 1.8097$, so $\widehat{T}_{\mathrm{lin}}(y) = y(0.01)/K_{0.01}(10)$ achieves $\cR_{\mathrm{lin}} \le 0.5526 < 1 = 2\cR_{\mathrm{aff}}$; verified as a negative control in \nolinkurl{tests/test_m4_paper12.py}.)
+
+\emph{Part (c).} When $E = E_N \subset (0, \beta)$ is finite, each $K_{\theta_i}(\omega) \le 2 e^{-\min(\theta_i, \beta-\theta_i)|\omega|}$ lies in $C_0(\Sigma)$, as does $\psi/W$. Identifying $(\tilde{\mu}_1, \tilde{\mu}_2)$ with a single positive measure on the disjoint union $\Sigma \sqcup \Sigma$ inside $C_0(\Sigma \sqcup \Sigma)^*$, the feasible set $C$ is cut out of the weak*-compact set $\{\tilde{\mu}_1(\Sigma) \le M_0,\; \tilde{\mu}_2(\Sigma) \le M_0\}$ (where any vague mass escape is harmless because the two mass constraints are inequalities) by the $N$ linear moment inequalities $|\langle K_{\theta_i}, \tilde{\mu}_1 - \tilde{\mu}_2\rangle| \le \varepsilon$ ($i = 1, \dots, N$). Thus $C$ is defined by $N + 2$ scalar linear constraints, and by Winkler's extreme-point theorem~\cite{Winkler1988} the weak*-continuous linear objective $\langle \psi/W, \tilde{\mu}_1 - \tilde{\mu}_2\rangle$ attains its maximum at an extreme pair $(\tilde{\mu}_1^*, \tilde{\mu}_2^*)$ carrying at most $N + 2$ total point masses.
+\end{proof}
+
+\section{Widened-Strip Zolotarev--Jacobi Blaschke Products and Exact Conformal Persistence}
+\label{sec:zolotarev}
+
+Theorem~\ref{thm:duality} converts KMS continuation into an exact dual approximation problem, yet computing sharp rates directly from the dual requires balancing $\ell^1$ and supremum norms simultaneously. We now resolve the baseline KMS cone $\cK_{\mathrm{KMS}}(\beta, M_0)$ completely by constructing an explicit family of physical KMS correlators, \emph{widened-strip Zolotarev--Jacobi Blaschke products}, that saturate the complex-analytic Hardy-space upper bound at \emph{every} real-time rapidity $S \in \RR$, even down to zero UV cutoff $\theta_0 = 0$.
+
+For $\beta > 0$ and $\theta_0 \in [0, \beta/2)$, set the normalized cutoff angle $\tilde{\theta}_0 := \frac{\pi\theta_0}{\beta} \in [0, \frac{\pi}{2})$, the complementary elliptic moduli
+\[
+  k := \cos\tilde{\theta}_0 \in (0, 1], \qquad k' := \sin\tilde{\theta}_0 \in [0, 1), \qquad a := \tan\!\left(\frac{\pi}{4} - \frac{\tilde{\theta}_0}{2}\right) = \frac{1 - k'}{k} \in (0, 1],
+\]
+and the conformal annulus radius of the slit strip $\Omega_{\theta_0} := S_\beta \setminus [\theta_0, \beta - \theta_0]$~\cite{Grotzsch1928,Ahlfors1973}:
+\begin{equation}
+\label{eq:annulus_radius}
+  R_{\theta_0} := \exp\!\left(-\frac{\pi K(k')}{2 K(k)}\right) \in (0, 1) \quad (\theta_0 > 0), \qquad R_0 := 1,
+\end{equation}
+where $K(k) := \int_0^{\pi/2} (1 - k^2\sin^2\phi)^{-1/2}\,d\phi$ and $F(\varphi, k) := \int_0^\varphi (1 - k^2\sin^2\phi)^{-1/2}\,d\phi$ denote the complete and incomplete elliptic integrals of the first kind. Along the real-time line $z = \frac{\beta}{2} + is$, the harmonic measure of $[\theta_0, \beta - \theta_0]$ in $\Omega_{\theta_0}$ is~\cite{ErikssonM4Paper11}
+\begin{equation}
+\label{eq:harmonic_measure_exact}
+  \omega_{\theta_0}\!\left(\frac{\beta}{2} + is\right) = \frac{F\!\left(\arcsin\sech\!\left(\frac{\pi s}{\beta}\right),\, \sin\tilde{\theta}_0\right)}{K(\sin\tilde{\theta}_0)}, \qquad \omega_0\!\left(\frac{\beta}{2} + is\right) = \frac{4}{\pi}\arctan\!\left(e^{-\pi|s|/\beta}\right).
+\end{equation}
+Under the strip-to-disk biholomorphism $u(z) := \frac{e^{i\pi z/\beta} - i}{e^{i\pi z/\beta} + i}$, $S_\beta$ maps onto $\DD$, the Euclidean arc $[\theta_0, \beta-\theta_0]$ maps onto the purely imaginary slit $[-ia, ia]$, and $z = \frac{\beta}{2} + is$ maps onto the real diameter $u = -\tanh(\frac{\pi s}{2\beta}) \in (-1, 1)$. For each integer $m \ge 1$ and $\theta_0 \in (0, \beta/2)$, define the \emph{degree-$2m$ Zolotarev--Jacobi Blaschke product} on $S_\beta$:
+\begin{equation}
+\label{eq:zolotarev_def}
+  B_{2m}(z; \theta_0) := \prod_{j=1}^m b_{y_j}\bigl(u(z)\bigr), \qquad b_y(u) := \frac{u^2 + y^2}{1 + y^2 u^2}, \qquad y_j := a\,\sn\!\left(\frac{2j - 1}{2m} K(a^2),\, a^2\right),
+\end{equation}
+where $\sn(\cdot, k_1)$ is the Jacobi elliptic sine of modulus $k_1 = a^2$ (parameter $m_1 = a^4$). To lift $B_{2m}$ into $\cK_{\mathrm{KMS}}(\beta, M_0) - \cK_{\mathrm{KMS}}(\beta, M_0)$, for any strip-widening parameter $\delta > 0$ we set $\kappa := \frac{\beta}{\beta + 2\delta} \in (0, 1)$, $\tilde{\theta}_{0,\delta} := \frac{\pi(\theta_0 + \delta)}{\beta + 2\delta} \in (0, \frac{\pi}{2})$, $a_\delta := \tan(\frac{\pi}{4} - \frac{\tilde{\theta}_{0,\delta}}{2}) \in (0, 1)$, $R_{\theta_0,\delta} := \exp(-\frac{\pi K(\sin\tilde{\theta}_{0,\delta})}{2 K(\cos\tilde{\theta}_{0,\delta})})$, $u_\delta(z) := u(\kappa(z + \delta))$, and
+\begin{equation}
+\label{eq:zolotarev_widened}
+  B_{2m,\delta}(z; \theta_0) := \prod_{j=1}^m b_{y_{j,\delta}}\bigl(u_\delta(z)\bigr), \qquad y_{j,\delta} := a_\delta\,\sn\!\left(\frac{2j - 1}{2m} K(a_\delta^2),\, a_\delta^2\right).
+\end{equation}
+Note that $B_{2m,\delta}$ remains well-defined at zero UV cutoff $\theta_0 = 0$, because $\tilde{\theta}_{0,\delta} = \frac{\pi\delta}{\beta+2\delta} > 0$ enforces $a_\delta < 1$ for every $\delta > 0$.
+
+\begin{theorem}[Exact Zolotarev--Jacobi Annulus Factorization and Conformal Persistence on $\cK_{\mathrm{KMS}}$]
+\label{thm:zolotarev}
+Let $\beta > 0$ and $M_0 > 0$.
+\begin{enumerate}[label=(\alph*), leftmargin=2em]
+  \item \textbf{Exact modular equioscillation and annulus infinite-product factorization:} For every $\theta_0 \in (0, \beta/2)$ and $m \ge 1$, let $\Phi_{\theta_0} : \Omega_{\theta_0} \to \cA(R_{\theta_0}) = \{R_{\theta_0} < |\zeta| < 1\}$ be the unique conformal map sending $\partial S_\beta$ to $|\zeta|=1$, $[\theta_0, \beta-\theta_0]$ to $|\zeta|=R_{\theta_0}$, and $\frac{\beta}{2} + is$ ($s \ge 0$) to $\zeta = R_{\theta_0}^{\omega_{\theta_0}(\frac{\beta}{2}+is)} \in (R_{\theta_0}, 1)$. Writing $Q := R_{\theta_0}^{8m}$:
+  \begin{enumerate}[label=(\roman*)]
+    \item \emph{(Exact finite-$m$ equioscillation):} On the Euclidean arc $[\theta_0, \beta-\theta_0]$, $B_{2m}$ is real-valued, attains $2m+1$ alternating extrema of equal magnitude, and obeys
+    \begin{equation}
+    \label{eq:zolo_equiosc}
+      \max_{\theta \in [\theta_0, \beta-\theta_0]} \bigl|B_{2m}(\theta; \theta_0)\bigr| = B_{2m}\!\left(\frac{\beta}{2}; \theta_0\right) = \bigl|B_{2m}(\theta_0; \theta_0)\bigr| = \frac{\vartheta_2(0, R_{\theta_0}^{8m})}{\vartheta_3(0, R_{\theta_0}^{8m})} < 2 R_{\theta_0}^{2m}.
+    \end{equation}
+    \item \emph{(Exact annulus product and strict pointwise real-time floor):} Throughout $\Omega_{\theta_0}$ with $\zeta = \Phi_{\theta_0}(z)$,
+    \begin{equation}
+    \label{eq:annulus_product}
+      B_{2m}(z; \theta_0) = \zeta^{2m} \prod_{j=0}^\infty \frac{\bigl(1 + R_{\theta_0}^{4m} Q^{2j} \zeta^{-4m}\bigr)\bigl(1 + R_{\theta_0}^{12m} Q^{2j} \zeta^{4m}\bigr)}{\bigl(1 + R_{\theta_0}^{4m} Q^{2j} \zeta^{4m}\bigr)\bigl(1 + R_{\theta_0}^{12m} Q^{2j} \zeta^{-4m}\bigr)}.
+    \end{equation}
+    In particular, along the real-time axis $z = \frac{\beta}{2} + is$, $B_{2m}(\frac{\beta}{2}+is; \theta_0)$ is even, strictly increasing in $|s|$, and satisfies the strict non-asymptotic lower bound
+    \begin{equation}
+    \label{eq:zolo_rt_lower}
+      R_{\theta_0}^{2m\,\omega_{\theta_0}(\frac{\beta}{2}+is)} < B_{2m}\!\left(\frac{\beta}{2} + is; \theta_0\right) < 1 \qquad \forall m \ge 1,\;\forall s \in \RR.
+    \end{equation}
+  \end{enumerate}
+  \item \textbf{Uniform sub-polynomial Plancherel KMS norm bound:} For every $\theta_0 \in [0, \beta/2)$, $m \ge 1$, and $\delta > 0$, there exists an even signed Borel measure $\nu_{2m,\delta} = \delta_0 + \rho_{2m,\delta}(\omega)\,d\omega$ on $\RR$ such that $B_{2m,\delta}(z; \theta_0) = \int_{-\infty}^\infty e^{-(z-\beta/2)\omega}\,d\nu_{2m,\delta}(\omega)$ on $\overline{S_\beta}$ with finite KMS total-variation norm
+  \begin{equation}
+  \label{eq:zolo_kms_norm}
+    \|\nu_{2m,\delta}\|_{\mathrm{KMS}} \le 1 + \frac{2}{\pi}\sqrt{\delta^{-1}(\beta + 2\delta)\left(4\ln\!\left(\frac{2m}{1 - a_\delta^2}\right) + 2\right)} =: C_{\mathrm{Zol}}(m, \delta, \theta_0).
+  \end{equation}
+  Consequently, the positive Jordan decomposition $f^{(1)} - f^{(2)} = \frac{M_0}{C_{\mathrm{Zol}}} B_{2m,\delta}$ places $f^{(1)}, f^{(2)}$ inside $\cK_{\mathrm{KMS}}(\beta, M_0)$.
+  \item \textbf{Exact pointwise persistence down to zero UV cutoff $\theta_0 = 0$:} For \emph{every} $\theta_0 \in [0, \beta/2)$ (including $\theta_0 = 0$) and \emph{every} real-time rapidity $S \in \RR$,
+  \begin{equation}
+  \label{eq:pointwise_persistence}
+    \lim_{\varepsilon \downarrow 0} \frac{\ln \cM_{\delta_S}^{\mathrm{KMS}}(\theta_0; \varepsilon, M_0)}{\ln \varepsilon} = \omega_{\theta_0}\!\left(\frac{\beta}{2} + iS\right).
+  \end{equation}
+  \item \textbf{Smearing classification and polynomial-tail bracket on $\cK_{\mathrm{KMS}}(\beta, M_0)$:} Let $\theta_0 \in [0, \beta/2)$, $L := \ln(2M_0/\varepsilon)$, and let $\varphi \in L^1(\RR)$ be an even non-negative test function with $\int_\RR \varphi(s)\,ds = 1$:
+  \begin{enumerate}[label=(\roman*)]
+    \item \emph{Compact support} $\supp(\varphi) \subset [-S, S]$ (with $\int_{S-\eta}^S \varphi > 0$ for every $\eta > 0$):
+      \[
+        \lim_{\varepsilon\downarrow 0} \frac{\ln\cM_\varphi^{\mathrm{KMS}}(\theta_0; \varepsilon, M_0)}{\ln\varepsilon} = \omega_{\theta_0}\!\left(\frac{\beta}{2} + iS\right).
+      \]
+    \item \emph{Stretched-exponential / Gelfand--Shilov tail} $c_1 e^{-c|s|^q} \le \varphi(s) \le c_2 e^{-c|s|^q}$ ($q > 0$, $c > 0$):
+      \begin{equation}
+      \label{eq:smear_q_general}
+        \lim_{\varepsilon \downarrow 0} \frac{-\ln \cM_\varphi^{\mathrm{KMS}}(\theta_0; \varepsilon, M_0)}{(\ln L)^q} = c\left(\frac{\beta}{\pi}\right)^q,
+      \end{equation}
+      independent of $\theta_0 \in [0, \beta/2)$ (including $\theta_0 = 0$). In particular, $q = 2$ (Gaussian $\varphi_\sigma$, $c = \frac{1}{2\sigma^2}$) yields $-\ln\cM_\sigma^{\mathrm{KMS}} \sim \frac{1}{2\sigma^2}(\frac{\beta}{\pi})^2 (\ln L)^2$, and $q = 1$ (exponential / Lorentzian--Breit--Wigner spectral kernels) yields the exact logarithmic power law $\cM_\varphi^{\mathrm{KMS}} = L^{-c\beta/\pi + o(1)}$.
+    \item \emph{Polynomial tail} $c_1(1+|s|)^{-r} \le \varphi(s) \le c_2(1+|s|)^{-r}$ ($r > 1$): for all $\theta_0 \in (0, \beta/2)$ and sufficiently small $\varepsilon > 0$, we have the two-sided double-logarithmic bracket
+      \[
+        c_- (\ln L)^{-(r - 1/2)} \le \cM_\varphi^{\mathrm{KMS}}(\theta_0; \varepsilon, M_0) \le c_+ (\ln L)^{-(r-1)}.
+      \]
+  \end{enumerate}
+  \item \textbf{Exponential two-sided KMS versus one-sided Osterwalder--Schrader separation:} Comparing against the one-sided reflection-positive cone
+  \[
+    \cK_{\mathrm{OS}}(M_0) := \left\{f(z) = \int_0^\infty e^{-z E}\,d\mu(E) \;:\; \mu \in \fM_+([0,\infty)),\; \mu([0,\infty)) \le M_0\right\}
+  \]
+  observed on the \emph{same} bounded Euclidean interval $E = [\theta_0, \beta-\theta_0]$ ($0 < \theta_0 < \beta/2$), the Gaussian-smeared error along $z = \frac{\beta}{2} + is$ obeys the upper bound
+  \begin{equation}
+  \label{eq:os_separation}
+    \cM_\sigma^{\mathrm{OS}}\bigl([\theta_0, \beta-\theta_0]; \varepsilon, M_0\bigr) \le 4 M_0 \exp\!\left(-c_1(\theta_0, \beta, \sigma)\, L^{2/3}\right)
+  \end{equation}
+  for all sufficiently small $\varepsilon > 0$, giving an exponential upper-versus-lower separation against the two-sided KMS barrier $\exp(-\frac{1}{2\sigma^2}(\frac{\beta}{\pi})^2 (\ln L)^2)$ (whether the $L^{2/3}$ exponent in~\eqref{eq:os_separation} is sharp on $\cK_{\mathrm{OS}}$ is left open).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part (a).} Since $k^2 + k'^2 = 1$ and $a = (1 - k')/k$, the descending Landen identity (\texttt{landen\_modulus\_identity}) gives $a^2 = (1 - k')/(1 + k')$, so Gauss--Landen's transformation yields $K(a^2) = \frac{1+k'}{2} K(k)$ and $K'(a^2) = (1+k') K(k')$, whence $K'(a^2)/K(a^2) = 2 K(k')/K(k)$ and $R_{\theta_0}^4 = \exp(-\pi K'(a^2)/K(a^2))$.
+Inspect $B_{2m}(z; \theta_0) = \prod_{j=1}^m \frac{u^2 + y_j^2}{1 + y_j^2 u^2}$ as a meromorphic function of $\zeta = \Phi_{\theta_0}(z)$ on $\cA(R_{\theta_0})$. Each factor $b_y(u)$ is unimodular on $|u| = 1$ (Lean~4: \texttt{blaschke\_unimodular\_identity}), strictly positive and strictly increasing in $u^2$ on $(-1, 1)$ (\texttt{blaschke\_factor\_strict\_lt\_one} and \texttt{blaschke\_strict\_monotone\_in\_u2}), and real-valued on the slit $u = it \in [-ia, ia]$. Under the elliptic uniformization $u = -i a\,\sn(W, a^2)$, the slit $[-ia, ia]$ maps to $W \in [-K(a^2), K(a^2)]$, the half-axis $u \in (-1, 0)$ ($z = \frac{\beta}{2} + is$, $s > 0$) maps to the imaginary segment $W = -iv$ ($v \in (0, \frac{1}{2}K'(a^2))$ with $-a\,\mathrm{sc}(v, \sqrt{1-a^4}) = u = -\tanh(\frac{\pi s}{2\beta})$), and the annulus coordinate satisfies $\zeta = R_{\theta_0} \exp(\frac{\pi i}{2 K(a^2)} W)$ with $\zeta = R_{\theta_0}^{1 - 2v/K'(a^2)} = R_{\theta_0}^{\omega_{\theta_0}(\frac{\beta}{2}+is)} \in (R_{\theta_0}, 1)$ along $s > 0$ (verified to 85 dps in \texttt{src/hp\_certify.py}). The $2m$ zeros $u = \pm i y_j$ at $W = \pm \frac{2j-1}{2m} K(a^2)$ lift to $4m$ simple zeros on $|\zeta| = R_{\theta_0}$ at the exact roots of $\zeta^{4m} = -R_{\theta_0}^{4m}$ (each interior slit zero appearing on both banks of the slit).
+Since $B_{2m}$ is real on the real interval $\zeta \in (R_{\theta_0}, 1)$, Schwarz reflection across the real axis gives $B_{2m}(\bar{\zeta}) = \overline{B_{2m}(\zeta)}$. Combining this with reflection across $|\zeta| = 1$ ($|B_{2m}| = 1 \implies B_{2m}(1/\bar{\zeta}) = 1/\overline{B_{2m}(\zeta)}$) and across $|\zeta| = R_{\theta_0}$ ($B_{2m} \in \RR \implies B_{2m}(R_{\theta_0}^2/\bar{\zeta}) = \overline{B_{2m}(\zeta)}$) extends $B_{2m}$ meromorphically to $\CC^*$ with $B_{2m}(1/\zeta) = 1/B_{2m}(\zeta)$, $B_{2m}(R_{\theta_0}^2/\zeta) = B_{2m}(\zeta)$, $B_{2m}(R_{\theta_0}^2 \zeta) = 1/B_{2m}(\zeta)$, and $B_{2m}(R_{\theta_0}^4 \zeta) = B_{2m}(\zeta)$. Its divisor in the fundamental annulus $R_{\theta_0}^2 < |\zeta| \le R_{\theta_0}^{-2}$ consists precisely of simple zeros at $\zeta^{4m} = -R_{\theta_0}^{4m}$ and simple poles at $\zeta^{4m} = -R_{\theta_0}^{-4m}$. Denoting the right-hand side of~\eqref{eq:annulus_product} by $P_{2m}(\zeta)$, direct substitution confirms $P_{2m}(1/\zeta) = 1/P_{2m}(\zeta)$, $P_{2m}(R_{\theta_0}^2/\zeta) = P_{2m}(\zeta)$, and identical simple zeros and poles in $R_{\theta_0}^2 < |\zeta| \le R_{\theta_0}^{-2}$. By Liouville's theorem on the elliptic curve $\CC^*/\langle R_{\theta_0}^4\rangle$, $B_{2m}/P_{2m}$ is constant; evaluating at $\zeta = 1$ ($u = -1$, where $B_{2m}(-1) = P_{2m}(1) = 1$) proves~\eqref{eq:annulus_product}.
+
+On $|\zeta| = R_{\theta_0}$ ($\zeta = R_{\theta_0} e^{i\phi}$, with $\phi = \frac{\pi}{2 K(a^2)} W \in [-\frac{\pi}{2}, \frac{\pi}{2}]$ covering the full Euclidean arc $[\theta_0, \beta-\theta_0]$ once), setting $\psi := 4m\phi \in [-2m\pi, 2m\pi]$ gives $\zeta^{4m} = R_{\theta_0}^{4m} e^{i\psi}$ and $Q = R_{\theta_0}^{8m}$. Extracting the $j = 0$ factor $R_{\theta_0}^{2m} e^{2im\phi}(1 + e^{-i\psi}) = 2 Q^{1/4}\cos(\frac{\psi}{2})$ in~\eqref{eq:annulus_product} and shifting $k = j + 1$ in the remaining terms yields the exact Jacobi-theta identity (verified to 75 dps in \texttt{src/hp\_certify.py})
+\begin{align*}
+  B_{2m}\!\left(R_{\theta_0} e^{i\phi}; \theta_0\right)
+  &= \frac{2 Q^{1/4}\cos(\frac{\psi}{2}) \prod_{k=1}^\infty (1 + 2 Q^{2k}\cos\psi + Q^{4k})}{\prod_{k=1}^\infty (1 + 2 Q^{2k-1}\cos\psi + Q^{4k-2})} \\
+  &= \frac{\vartheta_2(\psi/2, Q)}{\vartheta_3(\psi/2, Q)}
+  = \sqrt{k_Q}\,\cd\!\left(\frac{K(k_Q)}{\pi}\psi,\, k_Q\right),
+\end{align*}
+where $k_Q := (\vartheta_2(0, Q)/\vartheta_3(0, Q))^2 \in (0, 1)$ is the elliptic modulus of nome $Q$. Since $\dn^2(w, k_Q) = \cn^2(w, k_Q) + (1 - k_Q^2)\sn^2(w, k_Q) \ge \cn^2(w, k_Q)$ for all $w \in \RR$, we have $|\cd(w, k_Q)| \le 1$ everywhere, with equality if and only if $\sn(w, k_Q) = 0$, i.e.\ $\psi = 2\pi r$ ($r = -m, \dots, m$), where $\cd(2 r K(k_Q), k_Q) = (-1)^r$. Thus $B_{2m}$ attains $2m+1$ alternating extrema of exact magnitude $\sqrt{k_Q} = \vartheta_2(0, Q)/\vartheta_3(0, Q) = 2 R_{\theta_0}^{2m} \prod_{k=1}^\infty (\frac{1+Q^{2k}}{1+Q^{2k-1}})^2 < 2 R_{\theta_0}^{2m}$ on $[\theta_0, \beta-\theta_0]$ (hitting $z = \theta_0$ at $r = -m$, $z = \frac{\beta}{2}$ at $r = 0$, and $z = \beta - \theta_0$ at $r = m$), proving~\eqref{eq:zolo_equiosc}. Along $z = \frac{\beta}{2} + is$, $\zeta = R_{\theta_0}^{\omega_{\theta_0}(\frac{\beta}{2}+is)} \in (R_{\theta_0}, 1)$, so $x := \zeta^{4m} \in (R_{\theta_0}^{4m}, 1)$. For every $j \ge 0$, setting $A_j := R_{\theta_0}^{4m} Q^{2j}$ and $B_j := R_{\theta_0}^{12m} Q^{2j} = Q A_j < A_j$, the identity
+\[
+  (1 + A_j/x)(1 + B_j x) - (1 + A_j x)(1 + B_j/x) = (A_j - B_j)(x^{-1} - x) > 0
+\]
+(\texttt{annulus\_product\_factor\_gt\_one}) shows that every factor in~\eqref{eq:annulus_product} strictly exceeds $1$, proving~\eqref{eq:zolo_rt_lower}.
+
+\emph{Part (b).} Set $g_{2m,\delta}(s) := B_{2m,\delta}(\frac{\beta}{2} + is; \theta_0) - 1$. Because $u_\delta(\frac{\beta}{2} + is) = -\tanh(\frac{\pi\kappa s}{2\beta})$ is holomorphic on $|\operatorname{Im} s| < \frac{\beta}{2} + \delta$, $g_{2m,\delta}$ is even, real on $\RR$, holomorphic on $|\operatorname{Im} s| < \frac{\beta}{2} + \delta$, and decays exponentially as $|\operatorname{Re} s| \to \infty$ uniformly on $|\operatorname{Im} s| \le y_{\mathrm{shift}} := \frac{\beta}{2} + \frac{\delta}{2}$. Shifting the Fourier-inversion contour $\rho_{2m,\delta}(\omega) = \frac{1}{2\pi}\int_{-\infty}^\infty e^{is\omega} g_{2m,\delta}(s)\,ds$ to $s = t + i y_{\mathrm{shift}}$ gives $e^{y_{\mathrm{shift}}\omega}\rho_{2m,\delta}(\omega) = \frac{1}{2\pi}\int_{-\infty}^\infty e^{it\omega} g_{2m,\delta}(t + i y_{\mathrm{shift}})\,dt$. Applying Plancherel's theorem yields
+\[
+  \int_0^\infty e^{2 y_{\mathrm{shift}}\omega} |\rho_{2m,\delta}(\omega)|^2\,d\omega
+  \le \frac{1}{2\pi} \int_{-\infty}^\infty \bigl|g_{2m,\delta}(t + i y_{\mathrm{shift}})\bigr|^2 dt.
+\]
+Substitute $x = \frac{\pi\kappa t}{2\beta}$ ($dt = \frac{2(\beta+2\delta)}{\pi}\,dx$) and $y := \frac{\pi\kappa y_{\mathrm{shift}}}{2\beta} = \frac{\pi}{4}\frac{\beta+\delta}{\beta+2\delta} \in (0, \frac{\pi}{4})$, and set $u(x) := -\tanh(x + iy)$. Since $u(-x) = -\overline{u(x)}$ and $B_{2m,\delta}$ is even with real coefficients, $|1 - B_{2m,\delta}(u(x))|$ is even in $x$. For $x \ge 0$, we have $|u(x)|^2 = \frac{\cosh(2x)-\cos(2y)}{\cosh(2x)+\cos(2y)} < 1$ and $|1 - u(x)^2| = |\sech^2(x+iy)| = \frac{2}{\cosh(2x) + \cos(2y)} < 4 e^{-2x}$ (since $\cos(2y) > 0$). Moreover, $|1 + y_{j,\delta}^2 u(x)^2| \ge 1 - a_\delta^2 |u(x)|^2 > 1 - a_\delta^2$, so by the complement identity $1 - b_{y_{j,\delta}}(u) = \frac{(1-u^2)(1-y_{j,\delta}^2)}{1+y_{j,\delta}^2 u^2}$ (\texttt{blaschke\_complement\_identity}) and telescoping (\texttt{telescoping\_product\_bound}):
+\[
+  \left|1 - B_{2m,\delta}(u(x))\right|^2 \le \min\!\left(4,\; \left(\frac{4 m}{1 - a_\delta^2}\right)^2 e^{-4x}\right).
+\]
+Splitting at $x_0 := \frac{1}{2}\ln\bigl(\frac{2m}{1-a_\delta^2}\bigr) > 0$ yields
+\[
+  \int_{-\infty}^\infty \left|1 - B_{2m,\delta}(u(x))\right|^2 dx
+  \le 2\left(\int_0^{x_0} 4\,dx + \int_{x_0}^\infty 4 e^{-4(x-x_0)}\,dx\right)
+  = 4\ln\!\left(\frac{2m}{1 - a_\delta^2}\right) + 2.
+\]
+Hence $\int_0^\infty e^{2 y_{\mathrm{shift}}\omega}|\rho_{2m,\delta}(\omega)|^2\,d\omega \le \frac{\beta+2\delta}{\pi^2}(4\ln(\frac{2m}{1-a_\delta^2}) + 2)$. Finally, since $\rho_{2m,\delta}$ is even and $\cosh(\frac{\beta\omega}{2}) \le e^{\frac{\beta\omega}{2}}$ for $\omega \ge 0$, Cauchy--Schwarz gives
+\begin{align*}
+  \int_{-\infty}^\infty \cosh\!\left(\frac{\beta\omega}{2}\right)|\rho_{2m,\delta}(\omega)|\,d\omega
+  &= 2\int_0^\infty \bigl[\cosh(\tfrac{\beta\omega}{2}) e^{-y_{\mathrm{shift}}\omega}\bigr]\bigl[e^{y_{\mathrm{shift}}\omega}|\rho_{2m,\delta}(\omega)|\bigr] d\omega \\
+  &\le 2\left(\int_0^\infty e^{-\delta\omega}\,d\omega\right)^{1/2} \left(\int_0^\infty e^{2 y_{\mathrm{shift}}\omega}|\rho_{2m,\delta}(\omega)|^2\,d\omega\right)^{1/2},
+\end{align*}
+which evaluates to~\eqref{eq:zolo_kms_norm} (cross-checked by quadrature in \texttt{src/hp\_certify.py}).
+
+\emph{Part (c).} The upper bound $\liminf_{\varepsilon\downarrow 0} \frac{\ln \cM_{\delta_S}^{\mathrm{KMS}}}{\ln\varepsilon} \ge \omega_{\theta_0}(\frac{\beta}{2}+iS)$ follows from the two-constants theorem on $\Omega_{\theta_0}$. For the matching lower bound, let $L := \ln(2M_0/\varepsilon) \to \infty$, choose $\delta := (\ln L)^{-1}$ (valid uniformly for both $\theta_0 > 0$ and $\theta_0 = 0$), and pick the smallest integer $m \ge 1$ such that $\frac{2M_0}{C_{\mathrm{Zol}}(m,\delta,\theta_0)} R_{\theta_0,\delta}^{2m} \le \varepsilon$.
+Since $1 - a_\delta^2 = \frac{2\sin\tilde{\theta}_{0,\delta}}{1 + \sin\tilde{\theta}_{0,\delta}} \ge c_1 \delta = c_1 (\ln L)^{-1}$ and $\ln(1/R_{\theta_0,\delta}) \ge c_2 / \ln\ln L$ (approaching $\ln(1/R_{\theta_0}) > 0$ for $\theta_0 > 0$, and $\frac{\pi^2}{4\ln\ln L}(1+o(1))$ for $\theta_0 = 0$), we obtain $m = O(L \ln\ln L)$ and by~\eqref{eq:zolo_kms_norm} $C_{\mathrm{Zol}} = O(\sqrt{\ln L \cdot \ln(L\ln L \ln\ln L)}) = O(\ln L)$, so $\ln C_{\mathrm{Zol}} = O(\ln\ln L) = o(L)$. By~\eqref{eq:zolo_equiosc} and Part~(b), $H_{2m,\delta}^{\mathrm{phys}} := \frac{M_0}{C_{\mathrm{Zol}}} B_{2m,\delta} = f^{(1)} - f^{(2)}$ satisfies $f^{(1)}, f^{(2)} \in \cK_{\mathrm{KMS}}(\beta, M_0)$ and $\sup_{[\theta_0,\beta-\theta_0]} |H_{2m,\delta}^{\mathrm{phys}}| \le \varepsilon$. By~\eqref{eq:zolo_rt_lower} on $S_{\beta+2\delta}$,
+\[
+  H_{2m,\delta}^{\mathrm{phys}}\!\left(\frac{\beta}{2} + iS\right) > \frac{M_0}{C_{\mathrm{Zol}}}\, R_{\theta_0,\delta}^{2m\,\omega_{\theta_0,\delta}(\frac{\beta}{2}+iS)}.
+\]
+Since $2m \ln(1/R_{\theta_0,\delta}) = L + O(\ln\ln L)$ and $\omega_{\theta_0,\delta}(\frac{\beta}{2}+iS) \to \omega_{\theta_0}(\frac{\beta}{2}+iS)$ continuously as $\delta = (\ln L)^{-1} \downarrow 0$ (including at $\theta_0 = 0$, where $\frac{2}{\pi}\arcsin\sech(\frac{\pi S}{\beta}) = \frac{4}{\pi}\arctan(e^{-\pi|S|/\beta})$), dividing $-\ln(\cdot)$ by $L$ establishes~\eqref{eq:pointwise_persistence}.
+
+\emph{Part (d).} Because $\omega_{\theta_0}(\frac{\beta}{2}+is) = \frac{2}{K(\sin\tilde{\theta}_0)} e^{-\pi|s|/\beta} (1 + O(e^{-2\pi|s|/\beta}))$ as $|s| \to \infty$ (for every $\theta_0 \in [0, \beta/2)$), splitting the $H^\infty(S_\beta)$ upper bound $\int_\RR \varphi(s) |h(\frac{\beta}{2}+is)|\,ds$ at $|s| = S_*$ gives:
+(i) For compact support $\supp(\varphi) \subset [-S, S]$, monotonicity of $\omega_{\theta_0}$ yields the upper bound $2M_0(\frac{\varepsilon}{2M_0})^{\omega_{\theta_0}(\frac{\beta}{2}+iS)}$, while restricting the positive witness $H_{2m,\delta}^{\mathrm{phys}}$ to $[S-\eta, S]$ and letting $\eta \downarrow 0$ matches $\omega_{\theta_0}(\frac{\beta}{2}+iS)$.
+(ii) For $c_1 e^{-c|s|^q} \le \varphi(s) \le c_2 e^{-c|s|^q}$ ($q > 0$), choosing $S_* := \frac{\beta}{\pi}(\ln L - (q+1)\ln\ln L)$ makes $L\,\omega_{\theta_0}(\frac{\beta}{2}+iS_*) \asymp (\ln L)^{q+1} \gg (\ln L)^q$, while $\int_{|s|>S_*} \varphi(s)\,ds = O(S_*^{1-q} e^{-c S_*^q})$ has $\ln(S_*^{1-q}) = O(\ln\ln L) = o((\ln L)^q)$, so the tail dominates at $\exp(-c(\frac{\beta}{\pi})^q (\ln L)^q (1+o(1)))$. For the matching lower bound inside $\cK_{\mathrm{KMS}}(\beta, M_0)$, take $H_{2m,\delta}^{\mathrm{phys}}$ with $\delta := (\ln L)^{-1}$ \emph{uniformly for all $\theta_0 \in [0, \beta/2)$ (including $\theta_0 = 0$)} and $m$ as in Part~(c), so $2m\ln(1/R_{\theta_0,\delta}) \le L + O(1)$ and $\ln C_{\mathrm{Zol}} = O(\ln\ln L) = o((\ln L)^q)$ for \emph{every} $q > 0$. Moreover, for any $s > 0$ with $\sech(\frac{\pi\kappa s}{\beta}) \le \frac{1}{2}$,~\eqref{eq:harmonic_measure_exact} and $K(\sin\tilde{\theta}_{0,\delta}) \ge \frac{\pi}{2}$ give the uniform estimate $\omega_{\theta_0,\delta}(\frac{\beta}{2}+is) \le \frac{2}{\sqrt{3}}\sech(\frac{\pi\kappa s}{\beta}) < 3 e^{-\pi\kappa s/\beta}$. Setting $S_0 := \frac{\beta}{\pi\kappa}\ln(3L) = \frac{\beta}{\pi}(1 + \frac{2}{\beta\ln L})\ln(3L) = \frac{\beta}{\pi}\ln L + O(1)$ therefore enforces $\omega_{\theta_0,\delta}(\frac{\beta}{2}+is) < \frac{1}{L}$ for all $s \ge S_0$, hence $B_{2m,\delta}(\frac{\beta}{2}+is) > e^{-2}$ by~\eqref{eq:zolo_rt_lower}. Restricting the integral to $[S_0, S_0+1]$ yields $\cM_\varphi^{\mathrm{KMS}} \ge \frac{c_1 M_0}{e^2 C_{\mathrm{Zol}}} e^{-c(S_0+1)^q}$, whose $-\ln(\cdot)/(\ln L)^q$ limit equals $c(\frac{\beta}{\pi})^q$ for every $q > 0$ and every $\theta_0 \in [0, \beta/2)$.
+(iii) For polynomial tails $c_1(1+|s|)^{-r} \le \varphi(s) \le c_2(1+|s|)^{-r}$ ($r > 1$) and $\theta_0 \in (0, \beta/2)$, splitting the upper bound at $S_* = \frac{\beta}{\pi}(\ln L - 2\ln\ln L)$ yields $O((\ln L)^{-(r-1)})$. For the lower bound, fix $\delta = \frac{\beta}{4}$ (independent of $\varepsilon$): then the Plancherel bound~\eqref{eq:zolo_kms_norm} gives $C_{\mathrm{Zol}}(m, \frac{\beta}{4}, \theta_0) = O(\sqrt{\ln m}) = O(\sqrt{\ln L})$, while $B_{2m,\delta}(\frac{\beta}{2}+is) > e^{-2}$ for all $s \ge S_0 = \frac{3\beta}{2\pi}\ln(3L)$, so integrating over $[S_0, \infty)$ yields $\cM_\varphi^{\mathrm{KMS}} \ge \frac{c_1 M_0}{e^2 C_{\mathrm{Zol}}}\int_{S_0}^\infty (1+s)^{-r}\,ds = \Omega((\ln L)^{-(r-1/2)})$.
+
+\emph{Part (e).} Every $f \in \cK_{\mathrm{OS}}(M_0)$ extends holomorphically to $\CC_+ = \{\operatorname{Re} z > 0\}$ with $|f(z)| \le M_0$. Under the Cayley map $w = \frac{z - 1}{z + 1} : \CC_+ \to \DD$, the compact interval $[\theta_0, \beta-\theta_0]$ maps to a compact real subinterval bounded away from $\partial\DD$, so by Hopf's boundary-point lemma the harmonic measure $\omega_{\mathrm{OS}}$ of $[\theta_0, \beta-\theta_0]$ in $\CC_+ \setminus [\theta_0, \beta-\theta_0]$ obeys $\omega_{\mathrm{OS}}(\tau + is) \ge c_0(\theta_0, \beta)(1 - |w|^2) = \frac{4 c_0 \tau}{(\tau+1)^2 + s^2} \ge \frac{c_0' \tau}{\tau^2 + s^2}$ for all $\tau \ge \frac{\beta}{2}$ and $s \in \RR$. Since $\varphi_\sigma$ is entire and $h = f^{(1)} - f^{(2)}$ is bounded and holomorphic on $\CC_+$, Cauchy's theorem shifts the real-time contour from $z = \frac{\beta}{2} + is$ to $z = \tau + is$ ($\tau > \frac{\beta}{2}$):
+\[
+  \left|\int_{-\infty}^\infty \varphi_\sigma(s)\, h\!\left(\frac{\beta}{2}+is\right) ds\right|
+  \le \frac{2 M_0\, e^{\frac{(\tau-\beta/2)^2}{2\sigma^2}}}{\sqrt{2\pi}\sigma} \int_{-\infty}^\infty e^{-\frac{s^2}{2\sigma^2}} \exp\!\left(-L\frac{c_0' \tau}{\tau^2 + s^2}\right) ds.
+\]
+Splitting at $|s| = 2\tau$ bounds the core $|s| \le 2\tau$ by $2M_0 \exp(\frac{\tau^2}{2\sigma^2} - \frac{c_0' L}{5\tau})$ and the tail $|s| > 2\tau$ by $2M_0 \exp(-\frac{3\tau^2}{2\sigma^2})$. Choosing $\tau := (\frac{c_0' \sigma^2}{5} L)^{1/3}$ (valid once $\tau > \frac{\beta}{2}$) yields~\eqref{eq:os_separation} with $c_1 = \frac{1}{2\sigma^2}(\frac{c_0' \sigma^2}{5})^{2/3}$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Certified Zolotarev--Jacobi conformal moduli $R_{\theta_0}$, decay exponents $\gamma_{\mathrm{Zol}}(\theta_0) = \ln(1/R_{\theta_0})$, and pointwise real-time H\"older exponents $\omega_{\theta_0}(\frac{\pi}{2} + is)$ ($\beta = \pi$, 85-dps certified in \texttt{src/hp\_certify.py}).}
+\label{tab:zolotarev_persistence}
+\footnotesize
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$\theta_0$ & $R_{\theta_0}$ & $\gamma_{\mathrm{Zol}}(\theta_0) = \ln(1/R_{\theta_0})$ & $\omega_{\theta_0}(\frac{\pi}{2}+i)$ & $\omega_{\theta_0}(\frac{\pi}{2}+2i)$ \\
+\midrule
+$0^\circ$ (continuum) & $1$ & $0$ & $0.4488340287$ & $0.1712736312$ \\
+$15^\circ$ & $0.4037741136$ & $0.9068996821$ & $0.4433995131$ & $0.1684773511$ \\
+$30^\circ$ & $0.2929090878$ & $1.2278929987$ & $0.4264760684$ & $0.1600724259$ \\
+$45^\circ$ (self-dual) & $0.2078795764$ & $1.5707963268$ ($\pi/2$) & $0.3961121301$ & $0.1459819775$ \\
+$60^\circ$ & $0.1340611316$ & $2.0094593770$ & $0.3486625087$ & $0.1258949559$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{The Complete \texorpdfstring{$(p, q)$}{(p,q)} Modular-Nuclearity Phase Diagram}
+\label{sec:phase_diagram}
+
+Theorem~\ref{thm:zolotarev} proves that KMS spectral positivity alone never breaks the double-logarithmic barrier on $S_\beta$. We now determine how additional spectral decay in the Buchholz--Wichmann / Buchholz--D'Antoni--Longo modular-nuclearity hierarchy~\cite{BuchholzWichmann1986,BuchholzDAntoniLongo1990} breaks this barrier across the entire $(p, q)$ plane. For nuclearity order $p \in (1, \infty)$ with scale $a > 0$, or $p = 1$ with scale $a \ge 0$, define the \emph{modular-nuclearity KMS cone}
+\begin{equation}
+\label{eq:nuc_cone_def}
+  \cK_{\mathrm{nuc}}(p, a; \beta, M_0) := \cK_{W_{p,a}}^{\mathrm{even}}(\beta, M_0; \RR), \qquad W_{p,a}(\omega) := \cosh\!\left(\frac{\beta\omega}{2}\right) e^{a|\omega|^p}
+\end{equation}
+(so $\cK_{\mathrm{nuc}}(1, 0; \beta, M_0) = \cK_{\mathrm{KMS}}(\beta, M_0)$), and for $p = \infty$ (finite-bandwidth lattice Hamiltonians or energy-projected sectors $\supp(\mu) \subset [-\Omega, \Omega]$ with $\Omega > 0$), define
+\[
+  \cK_{\mathrm{nuc}}(\infty, \Omega; \beta, M_0) := \cK_{W_0}^{\mathrm{even}}(\beta, M_0; [-\Omega, \Omega]).
+\]
+For $p \in (1, \infty)$, let $p^* := \frac{p}{p-1} \in (1, \infty)$ denote the H\"older conjugate ($\frac{1}{p} + \frac{1}{p^*} = 1$, with $p^* = 1$ at $p = \infty$) and let
+\begin{equation}
+\label{eq:legendre_dual_const}
+  a_* := \frac{1}{p^* (p a)^{1/(p-1)}} = (p-1) p^{-p^*} a^{-1/(p-1)}
+\end{equation}
+be the Legendre--Fenchel dual constant ($\sup_{\omega \ge 0} (x\omega - a\omega^p) = a_* x^{p^*}$ for all $x \ge 0$, with $a_* = \Omega$ at $p = \infty$). Let $\varphi \in L^1(\RR)$ be an even non-negative real-time test function with $\int_\RR \varphi(s)\,ds = 1$ satisfying $c_1 e^{-c|s|^q} \le \varphi(s) \le c_2 e^{-c|s|^q}$ ($q \in (0, \infty)$, $c > 0$, $0 < c_1 \le c_2$), or compact support $\supp(\varphi) \subset [-S, S]$ with $\int_{S-\eta}^S \varphi > 0$ for every $\eta > 0$ ($q = \infty$), observed on $E = [\theta_0, \beta - \theta_0]$ with half-width $b := \frac{\beta}{2} - \theta_0 > 0$. Write $\cM_{p,q}(\varepsilon)$ for the physical minimax modulus~\eqref{eq:minimax_modulus} and $L := \ln(2M_0/\varepsilon)$.
+
+\begin{theorem}[Complete $(p, q)$ Modular-Nuclearity Phase Diagram and Critical Hyperbola $\frac{1}{p} + \frac{1}{q} = 1$]
+\label{thm:phase_diagram}
+For every $\beta > 0$, $\theta_0 \in [0, \beta/2)$, $a > 0$ (with $a \ge 0$ permitted at $p = 1$, and $\Omega > 0$ at $p = \infty$), $c > 0$, and $M_0 > 0$, the physical KMS minimax error $\cM_{p,q}(\varepsilon)$ divides into four sharp phases separated by $p = 1$ and the H\"older-conjugate hyperbola $\frac{1}{p} + \frac{1}{q} = 1$:
+\begin{enumerate}[label=(\alph*), leftmargin=2em]
+  \item \textbf{Phase~I (Finite-strip / exponential nuclearity, $p = 1$, $a \ge 0$, $q \in (0, \infty]$):}
+  For $q \in (0, \infty)$, the double-logarithmic barrier persists with the exact strip-widening amplification factor $(1 + \frac{2a}{\beta})^q$:
+  \begin{equation}
+  \label{eq:phase1}
+    \lim_{\varepsilon \downarrow 0} \frac{-\ln \cM_{1,q}(\varepsilon)}{(\ln L)^q} = c\left(\frac{\beta + 2a}{\pi}\right)^q,
+  \end{equation}
+  while for $q = \infty$ ($\supp(\varphi) \subset [-S, S]$), the exact H\"older exponent is $\omega_{\theta_0 + a}(\frac{\beta+2a}{2} + iS)$ on $S_{\beta+2a}$.
+  \item \textbf{Phase~II (Subcritical super-exponential nuclearity, $p \in (1, \infty)$, $\frac{1}{p} + \frac{1}{q} > 1$, i.e.\ $q < p^*$):}
+  There exist constants $0 < c_{\mathrm{II}}^- \le C_{\mathrm{II}}^+ < \infty$ (depending on $p, q, a, c$, with explicit formulas for $c_{\mathrm{II}}^-$ across all $p \in (1, \infty)$ and for $C_{\mathrm{II}}^+$ at $p \ge 2$) such that for all sufficiently small $\varepsilon > 0$,
+  \begin{equation}
+  \label{eq:phase2_general}
+    c_{\mathrm{II}}^- \left(\frac{L}{\ln L}\right)^{q/p^*} \le -\ln \cM_{p,q}(\varepsilon) \le C_{\mathrm{II}}^+ \, L^{q/p^*},
+  \end{equation}
+  establishing the exact double-logarithmic stretched exponent
+  \begin{equation}
+  \label{eq:phase2_loglog}
+    \lim_{\varepsilon \downarrow 0} \frac{\ln\bigl(-\ln \cM_{p,q}(\varepsilon)\bigr)}{\ln\ln(2M_0/\varepsilon)} = \frac{q}{p^*} = q\left(1 - \frac{1}{p}\right) \in (0, 1).
+  \end{equation}
+  Moreover, the upper ceiling constant satisfies: (i) $C_{\mathrm{II}}^+ \le c\,(4a)^{q/2}(1+o(1))$ at $p = 2$ (Gaussian wavepacket); (ii) $C_{\mathrm{II}}^+ \le c\,(a_* \lambda_p^{p^*})^{-q/p^*}(1+o(1))$ with $\lambda_p := \min(\frac{1}{2}, \sin\frac{\pi}{2p})$ for all real $p > 2$; and (iii) $C_{\mathrm{II}}^+ < \infty$ via an explicit infinite-sinc witness for every real $p \in (1, 2)$.
+  \item \textbf{Phase~III (Critical H\"older hyperbola, $p \in (1, \infty)$, $\frac{1}{p} + \frac{1}{q} = 1$, i.e.\ $q = p^*$):}
+  Along the critical curve (including Gaussian nuclearity paired with Gaussian boost smears, $p = q = 2$), there exist explicit constants $0 < c_{\mathrm{III}}^- \le c_{\mathrm{III}}^+ < \infty$ (depending on $p, a, c$) such that for all sufficiently small $\varepsilon > 0$,
+  \begin{equation}
+  \label{eq:phase3_critical}
+    c_{\mathrm{III}}^- \,\frac{L}{\ln L} \le -\ln \cM_{p, p^*}(\varepsilon) \le c_{\mathrm{III}}^+ \,\frac{L}{\ln L}.
+  \end{equation}
+  At $p = q = 2$ ($c = \frac{1}{2\sigma^2}$), the explicit upper constant satisfies $c_{\mathrm{III}}^+ \le \frac{\pi\sqrt{2a}}{\sigma}(1 + o(1))$. In particular, Phase~III strictly defeats every power-law H\"older rate $\varepsilon^\alpha$ ($\alpha > 0$).
+  \item \textbf{Phase~IV (Supercritical H\"older regime, $p \in (1, \infty]$, $\frac{1}{p} + \frac{1}{q} < 1$, i.e.\ $q > p^*$):}
+  Power-law H\"older stability holds with the \emph{exact universal exponent}
+  \begin{equation}
+  \label{eq:phase4_holder}
+    \lim_{\varepsilon \downarrow 0} \frac{\ln \cM_{p,q}(\varepsilon)}{\ln \varepsilon} = 1 - \frac{p^*}{q} = 1 - \frac{p}{(p-1)q} \in (0, 1],
+  \end{equation}
+  completely independent of $a$ (or $\Omega$), $c$, $\beta$, and $\theta_0$. In particular, for finite-bandwidth compact spectra ($p = \infty$, $p^* = 1$) paired with Gaussian smears ($q = 2$), the exact minimax H\"older exponent is $\alpha(\infty, 2) = \frac{1}{2}$; and for compactly supported real-time smears ($q = \infty$, any $p \in (1, \infty]$), near-Lipschitz stability $\alpha(p, \infty) = 1$ holds.
+\end{enumerate}
+\end{theorem}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.78\textwidth,
+  height=6.5cm,
+  xlabel={Modular-nuclearity order $p$ (weight $W_{p,a}(\omega)=\cosh(\frac{\beta\omega}{2})e^{a|\omega|^p}$)},
+  ylabel={Real-time test-function decay exponent $q$ ($|\varphi(s)|\asymp e^{-c|s|^q}$)},
+  xmin=0.9, xmax=6.2,
+  ymin=0.2, ymax=5.2,
+  grid=major,
+  grid style={dashed, gray!25},
+  axis lines=left,
+  thick,
+  legend style={at={(0.98,0.97)}, anchor=north east, font=\footnotesize, fill=white, fill opacity=0.9},
+]
+  \addplot[domain=1.24:6.2, samples=120, ultra thick, red!75!black] {x/(x-1)};
+  \addlegendentry{Phase III critical hyperbola $\frac{1}{p}+\frac{1}{q}=1$ ($-\ln\cM = \Theta(L/\ln L)$)}
+
+  \addplot[ultra thick, blue!70!black, dashed] coordinates {(1, 0.2) (1, 5.2)};
+  \addlegendentry{Phase I strip boundary $p=1$ (double-log $(\ln L)^q$)}
+
+  \addplot[only marks, mark=*, mark size=3.2pt, color=red!80!black] coordinates {(2, 2)};
+  \node[anchor=south west, font=\footnotesize, color=red!70!black] at (axis cs:2.05, 2.08) {$(2,2)$: Gaussian-on-Gaussian};
+
+  \addplot[only marks, mark=square*, mark size=2.6pt, color=green!50!black] coordinates {(4, 2)};
+  \node[anchor=south, font=\footnotesize, color=green!45!black] at (axis cs:4.0, 2.15) {$(4,2)$: $\alpha = \frac{1}{3}$};
+
+  \addplot[only marks, mark=triangle*, mark size=3.2pt, color=orange!80!black] coordinates {(2, 1)};
+  \node[anchor=west, font=\footnotesize, color=orange!75!black] at (axis cs:2.12, 1.0) {$(2,1)$: $q/p^* = \frac{1}{2}$};
+
+  \node[align=center, font=\small\bfseries, color=green!45!black] at (axis cs:4.1, 3.85)
+    {Phase IV: Supercritical H\"older\\[-1pt] $\cM = \varepsilon^{1 - \frac{p}{(p-1)q} + o(1)}$};
+  \node[align=center, font=\small\bfseries, color=orange!75!black] at (axis cs:4.3, 0.72)
+    {Phase II: Subcritical Stretched-Exp\\[-1pt] $\ln(-\ln\cM)/\ln L \to q/p^*$};
+\end{axis}
+\end{tikzpicture}
+\caption{The complete $(p, q)$ modular-nuclearity phase diagram (Theorem~\ref{thm:phase_diagram}), showing the Phase~I finite-strip boundary $p = 1$, the Phase~II subcritical stretched-exponential region $\frac{1}{p} + \frac{1}{q} > 1$, the Phase~III critical H\"older hyperbola $\frac{1}{p} + \frac{1}{q} = 1$ (passing through Gaussian-on-Gaussian $(2,2)$ with $-\ln\cM = \Theta(L/\ln L)$), and the Phase~IV supercritical universal H\"older region $\frac{1}{p} + \frac{1}{q} < 1$ with exact exponent $\alpha(p, q) = 1 - \frac{p}{(p-1)q}$.}
+\label{fig:pq_phase_diagram}
+\end{figure}
+
+\begin{proof}
+\emph{Part (a) (Phase~I, $p = 1$).} Since $\cosh(\frac{\beta\omega}{2}) e^{a|\omega|} \asymp \cosh(\frac{(\beta+2a)\omega}{2})$ up to constant factors in $[1, 2]$, the cone $\cK_{\mathrm{nuc}}(1, a; \beta, M_0)$ is equivalent (up to rescaling $M_0$ by $2$) to $\cK_{\mathrm{KMS}}(\beta + 2a, M_0)$ observed on the shifted subarc $[\theta_0 + a, (\beta + 2a) - (\theta_0 + a)] \subset S_{\beta + 2a}$. Applying Theorem~\ref{thm:zolotarev}(c)--(d) with strip width $\beta + 2a$ yields~\eqref{eq:phase1} and the widened-strip H\"older exponent $\omega_{\theta_0 + a}(\frac{\beta+2a}{2} + iS)$.
+
+\emph{Entire growth and explicit Chebyshev coefficient bounds ($p \in (1, \infty]$).} For any $h = f^{(1)} - f^{(2)}$ with $f^{(j)} \in \cK_{\mathrm{nuc}}(p, a; \beta, M_0)$ (signed measure $\nu$ with $\int W_{p,a}\,d|\nu| \le 2M_0$), $h(\frac{\beta}{2} + w) = \int_\RR e^{-w\omega}\,d\nu(\omega)$ extends to an entire function of $w = x + iy \in \CC$. Since $W_{p,a}(\omega) \ge e^{a|\omega|^p}$, Young's inequality $x\omega - a\omega^p \le a_* |x|^{p^*}$ ($p \in (1, \infty)$, and $|x||\omega| \le \Omega|x|$ for $p = \infty$) gives
+\begin{equation}
+\label{eq:entire_growth}
+  \left|h\!\left(\frac{\beta}{2} + x + iy\right)\right| \le 2 M_0 \exp\!\left(a_* |x|^{p^*}\right) \qquad \forall x, y \in \RR.
+\end{equation}
+Expand $h(\frac{\beta}{2} + w) = \sum_{n=0}^\infty c_n T_n(w/b)$ on $[-b, b]$ ($b = \frac{\beta}{2} - \theta_0 > 0$). From $\|h\|_{C([\theta_0,\beta-\theta_0])} \le \varepsilon$ we get $|c_n| \le 2\varepsilon$ for all $n \ge 0$. On the Bernstein ellipse $\cE_\rho = \{w = \frac{b}{2}(\rho e^{i\phi} + \rho^{-1} e^{-i\phi})\}$ with $\rho \ge 2$, $\max_{\cE_\rho} |\operatorname{Re} w| = \frac{b}{2}(\rho + \rho^{-1}) \le \frac{5}{8} b\rho$, so setting $A_1 := a_* (\frac{5}{4})^{p^*}$ gives $|h(\frac{\beta}{2}+w)| \le 2M_0 \exp(A_1 (\frac{b\rho}{2})^{p^*})$ on $\cE_\rho$. By Cauchy's estimate, $|c_n| \le 4 M_0 \rho^{-n} \exp(A_1 (\frac{b\rho}{2})^{p^*})$ for every $\rho \ge 2$. Optimizing at $\frac{b\rho}{2} = (\frac{n}{p^* A_1})^{1/p^*}$ (valid for all $n \ge n_0 := \lceil p^* A_1 b^{p^*} \rceil$, where $\rho \ge 2$) yields the completely explicit high-mode bound
+\begin{equation}
+\label{eq:chebyshev_high}
+  |c_n| \le 4 M_0 \left(\frac{b}{2}\right)^n \left(\frac{A_1 e p^*}{n}\right)^{n/p^*} \qquad \forall n \ge n_0.
+\end{equation}
+
+\emph{Unified truncated-Chebyshev upper bound for Phases~II and~III ($p \in (1, \infty)$, $q \le p^*$).} Split $\int_\RR \varphi(s) |h(\frac{\beta}{2}+is)|\,ds$ at $|s| = S_* \ge \max(1, b)$. On $|s| > S_*$, $|h(\frac{\beta}{2}+is)| \le 2M_0$ gives tail integral $\le 4 M_0 c_2 \int_{S_*}^\infty e^{-c s^q}\,ds \le 2 M_0 C_2 S_*^{\max(0, 1-q)} e^{-c S_*^q}$. On $|s| \le S_*$, $|T_n(is/b)| \le (\frac{|s|+\sqrt{b^2+s^2}}{b})^n \le (\frac{3 S_*}{b})^n$, so~\eqref{eq:chebyshev_high} yields
+\[
+  |c_n|\,|T_n(is/b)| \le 4 M_0 \left(\frac{3 S_*}{2}\left(\frac{A_1 e p^*}{n}\right)^{1/p^*}\right)^n \qquad \forall n \ge n_0.
+\]
+Choosing $N := \max\bigl(n_0,\; \lceil K_0 S_*^{p^*} \rceil\bigr)$ with $K_0 := e^{p^*+1} A_1 p^* (\frac{3}{2})^{p^*}$ ensures every term $n \ge N$ is at most $4 M_0 e^{-n}$, so $\sum_{n=N}^\infty |c_n| |T_n(is/b)| \le 8 M_0 e^{-N}$. Meanwhile $\sum_{n=0}^{N-1} 2\varepsilon (\frac{3 S_*}{b})^n \le 4\varepsilon (\frac{3 S_*}{b})^N = 8 M_0 \exp(-L + N\ln\frac{3 S_*}{b})$. Setting $S_* := \bigl(\frac{p^* L}{4 K_0 \ln L}\bigr)^{1/p^*}$ makes $N\ln\frac{3 S_*}{b} \le \frac{1}{2} L$ for all large $L$, so the low-mode error is $\le 8M_0 e^{-L/2}$, the high-mode error is $\le 8M_0 \exp(-\frac{p^* L}{4\ln L})$, and the tail error is $\le 2 M_0 C_2 S_*^{\max(0, 1-q)} \exp(-c (\frac{p^*}{4 K_0})^{q/p^*} (\frac{L}{\ln L})^{q/p^*})$ (whose polynomial prefactor $S_*^{\max(0,1-q)}$ contributes only $O(\ln L) = o((L/\ln L)^{q/p^*})$ in the exponent). Because $q \le p^*$, the tail term dominates (or matches at $q = p^*$), proving the left-hand inequalities of both~\eqref{eq:phase2_general} (with $c_{\mathrm{II}}^- := \frac{c}{2}(\frac{p^*}{4 K_0})^{q/p^*}$) and~\eqref{eq:phase3_critical} (with $c_{\mathrm{III}}^- := \frac{1}{2}\min(\frac{p^*}{4}, \frac{c p^*}{4 K_0})$ absorbing all constant and polynomial prefactors for large $L$).
+
+\emph{Part (b) lower-bound witnesses (Phase~II, $p \in (1, \infty)$, $q < p^*$).}
+\begin{enumerate}[label=(\roman*), leftmargin=1.8em]
+  \item \emph{Case $p = 2$ (Gaussian wavepacket):} Fix any $A > a$ and $S > 0$, and set $\rho_S(\omega) := \frac{1}{\sqrt{\pi/A}} \cos(S\omega)\,e^{-A\omega^2}$. Its $W_{2,a}$-norm is finite and independent of $S$:
+  \[
+    \|\rho_S\|_{W_{2,a}} \le \frac{1}{\sqrt{\pi/A}} \int_\RR \cosh\!\left(\frac{\beta\omega}{2}\right) e^{-(A-a)\omega^2}\,d\omega = \sqrt{\frac{A}{A-a}} \exp\!\left(\frac{\beta^2}{16(A-a)}\right) =: C_A < \infty.
+  \]
+  Its Euclidean transform on $w \in [-b, b]$ is exact:
+  \[
+    h_S\!\left(\frac{\beta}{2}+w\right) = \operatorname{Re}\!\left[\exp\!\left(\frac{(w + iS)^2}{4A}\right)\right] = \exp\!\left(\frac{w^2 - S^2}{4A}\right)\cos\!\left(\frac{w S}{2A}\right),
+  \]
+  so $\frac{M_0}{C_A} h_S = f^{(1)} - f^{(2)}$ ($f^{(j)} \in \cK_{\mathrm{nuc}}(2, a; \beta, M_0)$) satisfies $\sup_{[-b, b]} |\frac{M_0}{C_A} h_S| \le \frac{M_0}{C_A}\exp(\frac{b^2 - S^2}{4A})$, giving $L = \frac{S^2}{4A} + O_A(1)$, i.e.\ $S = 2\sqrt{A L} + O_A(1)$. On the real-time axis, $h_S(\frac{\beta}{2}+is) = \frac{1}{2}(e^{-(s-S)^2/(4A)} + e^{-(s+S)^2/(4A)}) > 0$; restricting $\int_\RR \varphi(s) \frac{M_0}{C_A} h_S(\frac{\beta}{2}+is)\,ds$ to $|s - S| \le 1$ yields $\cM_{2,q}(\varepsilon) \ge \frac{c_1 M_0}{2 C_A} e^{-1/(4A)} e^{-c(S+1)^q}$. Taking $-\ln(\cdot)/L^{q/2}$ as $S \to \infty$ and then $A \downarrow a$ yields $\limsup_{\varepsilon\downarrow 0} \frac{-\ln\cM_{2,q}}{L^{q/2}} \le c\,(4a)^{q/2}$.
+  \item \emph{Case $p > 2$ (self-convolved holomorphic-regularized wavepacket):} Fix $A > a$, set $A_0 := 2^{p-1} A$, $\lambda_p := \min(\frac{1}{2}, \sin\frac{\pi}{2p})$, and for large $S > 0$ set $R := (\frac{\lambda_p S}{p A_0})^{1/(p-1)} \ge 1$ and $g_{0,R}(\omega) := \exp(-A_0(\omega^2 + R^2)^{p/2})$. Define the self-convolved spectral density $g_R^{(2)} := g_{0,R} * g_{0,R}$ and $\rho_{S,R}^{(2)}(\omega) := \cos(S\omega)\,g_R^{(2)}(\omega)$. Because $g_{0,R}$ is real, even, and Schwartz, its Fourier transform $\widehat{g}_{0,R}(t) := \int_\RR e^{-it\omega} g_{0,R}(\omega)\,d\omega$ is real-valued, and by the convolution theorem the real-time continuation is \emph{globally non-negative}:
+  \[
+    h_{S,R}^{(2)}\!\left(\frac{\beta}{2} + is\right) := \int_\RR e^{-is\omega}\rho_{S,R}^{(2)}(\omega)\,d\omega = \frac{1}{2}\left(\widehat{g}_{0,R}(s - S)^2 + \widehat{g}_{0,R}(s + S)^2\right) \ge 0 \qquad \forall s \in \RR.
+  \]
+  By convexity of $|\cdot|^p$ ($|\omega|^p \le 2^{p-1}(|\xi|^p + |\omega-\xi|^p)$), superadditivity $(u^2 + R^2)^{p/2} \ge |u|^p + R^p$ (since $p/2 > 1$), and $\cosh(\frac{\beta\omega}{2}) \le e^{\frac{\beta}{2}(|\xi|+|\omega-\xi|)}$, substituting $A_0 = 2^{p-1} A$ and applying Fubini gives
+  \[
+    \|\rho_{S,R}^{(2)}\|_{W_{p,a}} \le C_{p,A}^2\, e^{-2 A_0 R^p}, \qquad C_{p,A} := \int_\RR e^{\frac{\beta}{2}|\xi| - 2^{p-1}(A-a)|\xi|^p}\,d\xi < \infty.
+  \]
+  To lower-bound $\widehat{g}_{0,R}(t)$ near $t = 0$, convexity of $v \mapsto v^{p/2}$ gives $(\omega^2 + R^2)^{p/2} - R^p \ge \frac{p}{2} R^{p-2}\omega^2$ globally on $\RR$ and $(\omega^2+R^2)^{p/2} - R^p \le (2^{p/2} - 1) R^{p-2}\omega^2$ on $|\omega| \le R$. Integrating over $|\omega| \le R$ (via $v = R^{p/2-1}\omega$) yields $\widehat{g}_{0,R}(0) \ge c_0 R^{1 - p/2} e^{-A_0 R^p}$ with $c_0 := \int_{-1}^1 e^{-A_0(2^{p/2}-1)v^2}\,dv > 0$, while $|\widehat{g}'_{0,R}(t)| \le \int_\RR |\omega| g_{0,R}(\omega)\,d\omega \le \frac{2}{p A_0} R^{2-p} e^{-A_0 R^p} =: C_2 R^{2-p} e^{-A_0 R^p}$ for all $t \in \RR$. By the Mean Value Theorem, $\widehat{g}_{0,R}(t) \ge \frac{c_0}{2} R^{1-p/2} e^{-A_0 R^p}$ for every $|t| \le \delta_R := \frac{c_0}{2 C_2} R^{p/2-1}$ (where $\delta_R \to \infty$ since $p > 2$), so $h_{S,R}^{(2)}(\frac{\beta}{2}+is) \ge \frac{c_0^2}{8} R^{2-p} e^{-2 A_0 R^p}$ on $|s - S| \le 1$, cancelling $e^{-2 A_0 R^p}$ identically upon normalizing by $M_0 / (C_{p,A}^2 e^{-2 A_0 R^p})$. Meanwhile, by the convolution theorem for bilateral Laplace transforms, $h_{S,R}^{(2)}(\frac{\beta}{2}+w) = \operatorname{Re}[I_{S,R}(w)^2]$ with $I_{S,R}(w) := \int_\RR e^{-(w+iS)\omega} g_{0,R}(\omega)\,d\omega$. Since $(\omega^2 + R^2)^{p/2}$ is holomorphic on $|\operatorname{Im}\omega| < R$ with $|\arg((\omega^2+R^2)^{p/2})| \le \frac{p}{2}\arcsin(\lambda_p) \le \frac{\pi}{4}$ along $\omega = t - i\lambda_p R$ (by AM--GM: $\frac{2\lambda_p R |t|}{t^2 + (1-\lambda_p^2)R^2} \le \frac{\lambda_p}{\sqrt{1-\lambda_p^2}} = \tan\arcsin\lambda_p$), we have $\operatorname{Re}((\omega^2+R^2)^{p/2}) \ge \frac{1}{\sqrt{2}}((1-\lambda_p^2)R^2 + t^2)^{p/2} \ge \frac{1}{\sqrt{2}}|t|^p$. Shifting $I_{S,R}(w)$ to $\omega = t - i\lambda_p R$ gives $|I_{S,R}(w)| \le C'' e^{-\lambda_p R S}$ uniformly for $w \in [-b, b]$ (since $|e^{iw\lambda_p R}| = 1$), so $\sup_{[-b,b]} |h_{S,R}^{(2)}| \le (C'')^2 e^{-2\lambda_p R S}$. Normalizing $f^{(1)} - f^{(2)} := \frac{M_0}{C_{p,A}^2 e^{-2 A_0 R^p}} h_{S,R}^{(2)}$ ($f^{(j)} \in \cK_{\mathrm{nuc}}(p, a; \beta, M_0)$), the identity $2 A_{0,*} = 2(p-1)p^{-p^*}(2^{p-1} A)^{-1/(p-1)} = A_*$ yields
+  \[
+    \varepsilon_S := \sup_{w \in [-b,b]} \left|f^{(1)} - f^{(2)}\right| \le M_0 C''' \exp\!\left(-2\lambda_p R S + 2 A_0 R^p\right) = M_0 C''' \exp\!\left(-A_* \lambda_p^{p^*} S^{p^*}\right).
+  \]
+  Hence $S = (L / (A_* \lambda_p^{p^*}))^{1/p^*}(1 + o(1))$, and integrating the globally non-negative real-time witness over $|s - S| \le 1$ yields $\limsup_{\varepsilon\downarrow 0} \frac{-\ln\cM_{p,q}}{L^{q/p^*}} \le c\,(a_* \lambda_p^{p^*})^{-q/p^*}$ as $A \downarrow a$.
+  \item \emph{Case $p \in (1, 2)$ (elementary infinite-sinc product):} Set $a_n := \lambda n^{-1/p}$ ($n \ge 1$) with $\lambda > 0$. Since $p < 2$, $\sum_{n=1}^\infty a_n^2 < \infty$, so the infinite product $\rho(\omega) := \prod_{n=1}^\infty \frac{\sin(a_n\omega)}{a_n\omega}$ defines an even entire function whose inverse Fourier transform $\check{\rho}(s) := \frac{1}{2\pi}\int_\RR e^{is\omega}\rho(\omega)\,d\omega$ is the strictly positive probability density of the independent sum $X = \sum_{n=1}^\infty U_n$ ($U_n \sim \mathrm{Unif}[-a_n, a_n]$), with $\check{\rho}(0) > 0$. For large $|\omega|$, setting $N(\omega) := \lfloor (\lambda|\omega|/\pi)^p \rfloor$ gives $a_n|\omega| \ge \pi$ for $1 \le n \le N(\omega)$, whence $|\rho(\omega)| \le \pi^{-N(\omega)} \le \pi \exp(-(\ln\pi)(\frac{\lambda}{\pi})^p |\omega|^p)$ (certified in \texttt{src/hp\_certify.py}). Choosing $\lambda$ so that $(\ln\pi)(\lambda/\pi)^p > a$ guarantees $\|\cos(S\cdot)\rho\|_{W_{p,a}} \le C_{\lambda,a} < \infty$ uniformly in $S$. Next, from $\frac{\sin z}{z} = \frac{1}{2}\int_{-1}^1 e^{iz\xi}\,d\xi$ we have $|\frac{\sin(a_n(u-it))}{a_n(u-it)}| \le \frac{\sinh(a_n t)}{a_n t}$ for all $u \in \RR, t > 0$, giving $\prod_{n=1}^\infty \frac{\sinh(a_n t)}{a_n t} \le \exp(C_p (\lambda t)^p)$. For $|u| \ge 4 e t$ (with $t \ge \lambda^{-1}$), there are at least $\lfloor (\frac{\lambda|u|}{2e})^p - (\lambda t)^p \rfloor \ge \frac{1}{2}(\frac{\lambda|u|}{2e})^p - 1$ integers $n$ with $(\lambda t)^p \le n \le (\frac{\lambda|u|}{2e})^p$, each satisfying $a_n t \le 1$ and $a_n|u| \ge 2e$, hence $|\frac{\sin(a_n(u-it))}{a_n(u-it)}| \le \frac{\cosh(1)}{2e} < \frac{1}{2}$, yielding rapid tail decay $|\rho(u - it)| \le 2\exp(C_p(\lambda t)^p - c_p(\lambda|u|)^p)$ (with $c_p = \frac{\ln 2}{2(2e)^p} > 0$). Shifting the contour of $h_S(\frac{\beta}{2}+w) = \operatorname{Re}\int_\RR e^{-(w+iS)\omega}\rho(\omega)\,d\omega$ to $\omega = u - it$ and bounding $|u| \le 4et$ by $8et\exp(C_p(\lambda t)^p + 4ebt)$ and $|u| \ge 4et$ by $C'\exp(C_p(\lambda t)^p)$ gives $\sup_{[-b,b]} |h_S| \le C_1(1+t)\exp(-tS + C_p(\lambda t)^p + 4ebt)$; optimizing over $t > 0$ yields $\sup_{[-b,b]} |h_S| \le C_2 \exp(-c_3 S^{p^*})$, whereas $h_S(\frac{\beta}{2}+is) = \pi(\check{\rho}(s-S) + \check{\rho}(s+S)) > 0$ is bounded below by $\frac{\pi}{2}\check{\rho}(0) > 0$ on an $O(1)$ neighborhood of $s = S$. Normalizing by $M_0 / C_{\lambda,a}$ gives $S \asymp L^{1/p^*}$ and $-\ln\cM_{p,q}(\varepsilon) \le C_{\mathrm{II}}^+ L^{q/p^*}$.
+\end{enumerate}
+Combining the upper and lower bounds in~\eqref{eq:phase2_general} and taking logarithms immediately yields~\eqref{eq:phase2_loglog}.
+
+\emph{Order-$2n$ binomial finite-difference witness for Phases~III and~IV ($p \in (1, \infty]$, $q \ge p^*$).}
+For $n \ge 1$ and spacing $h > 0$, define the even atomic signed spectral measure
+\begin{equation}
+\label{eq:binomial_witness}
+  \nu_{n,h} := \sum_{k=-n}^n (-1)^k \binom{2n}{n+k} \delta_{kh}.
+\end{equation}
+By the alternating binomial identity (\texttt{alternating\_binomial\_witness\_identity}), its bilateral Laplace transform is exact:
+\[
+  h_{n,h}\!\left(\frac{\beta}{2} + w\right) = \sum_{k=-n}^n (-1)^k \binom{2n}{n+k} e^{-w k h} = (-1)^n \left(2\sinh\!\left(\frac{w h}{2}\right)\right)^{2n},
+\]
+so $\sup_{w \in [-b, b]} |h_{n,h}(\frac{\beta}{2}+w)| = (2\sinh(\frac{bh}{2}))^{2n}$, while along the real-time axis $w = is$,
+\begin{equation}
+\label{eq:binomial_rt_positive}
+  h_{n,h}\!\left(\frac{\beta}{2} + is\right) = \left(2\sin\!\left(\frac{h s}{2}\right)\right)^{2n} \ge 0 \qquad \forall s \in \RR.
+\end{equation}
+By \texttt{binomial\_witness\_l1\_norm} ($\sum_{k=0}^{2n}\binom{2n}{k} = 4^n$), its $W_{p,a}$-norm satisfies
+\[
+  4^n \le \|\nu_{n,h}\|_{W_{p,a}} = \sum_{k=-n}^n \binom{2n}{n+k} \cosh\!\left(\frac{\beta k h}{2}\right) e^{a|kh|^p} \le 4^n \cosh\!\left(\frac{\beta n h}{2}\right) e^{a(nh)^p}
+\]
+(with $e^{a(nh)^p}$ omitted when $p = \infty$ and $n h \le \Omega$).
+
+\emph{Part (c) lower bound (Phase~III, $q = p^*$).} Choose $h := (\lambda / a)^{1/p} n^{-1/p^*}$ for any fixed $\lambda > 0$, so $n h = (\lambda/a)^{1/p} n^{1/p}$ and $a(nh)^p = \lambda n$. Then $\|\nu_{n,h}\|_{W_{p,a}} \le 4^n e^{(\lambda + o(1)) n}$, while $\sup_{[-b,b]} |h_{n,h}| = (2\sinh(\frac{bh}{2}))^{2n} = 4^n \exp(-\frac{2}{p^*} n\ln n + O(n))$, so the normalized physical witness $\frac{M_0}{\|\nu_{n,h}\|_{W_{p,a}}} h_{n,h} = f^{(1)} - f^{(2)}$ ($f^{(j)} \in \cK_{\mathrm{nuc}}(p,a;\beta,M_0)$) has Euclidean error $\varepsilon_n := M_0 \sup_{[-b,b]} |h_{n,h}| / \|\nu_{n,h}\|_{W_{p,a}}$ obeying
+\[
+  L_n := \ln\frac{2M_0}{\varepsilon_n} = \frac{2}{p^*} n \ln n + O(n) \quad \Longrightarrow \quad n = \frac{p^*}{2}\,\frac{L_n}{\ln L_n}\bigl(1 + o(1)\bigr).
+\]
+On the real-time axis, restrict the positive integral~\eqref{eq:binomial_rt_positive} to the peak neighborhood $|s - \frac{\pi}{h}| \le \frac{1}{h\sqrt{n}}$ where $\sin(\frac{hs}{2}) \ge \cos(\frac{1}{2\sqrt{n}}) \ge 1 - \frac{1}{8n}$, so $(2\sin(\frac{hs}{2}))^{2n} \ge 4^n e^{-1/2}$. Since $\frac{1}{h\sqrt{n}} = \frac{1}{\pi\sqrt{n}}\cdot\frac{\pi}{h}$, we have $(\frac{\pi}{h} + \frac{1}{h\sqrt{n}})^{p^*} = (\frac{\pi}{h})^{p^*}(1 + O(n^{-1/2})) = \pi^{p^*}(a/\lambda)^{1/(p-1)} n + O(\sqrt{n})$. Dividing by $\|\nu_{n,h}\|_{W_{p,a}} \le 4^n e^{(\lambda + o(1))n}$ cancels $4^n$ and yields
+\[
+  \frac{M_0 \int_\RR \varphi(s) (2\sin(\frac{hs}{2}))^{2n}\,ds}{\|\nu_{n,h}\|_{W_{p,a}}} \ge \frac{c_1 M_0 e^{-1/2}}{h\sqrt{n}} \exp\!\left(-c\,\pi^{p^*}\!\left(\frac{a}{\lambda}\right)^{1/(p-1)} n - (\lambda + o(1)) n\right).
+\]
+Substituting $n = \frac{p^*}{2}\frac{L_n}{\ln L_n}(1+o(1))$ gives
+\[
+  \limsup_{n \to \infty} \frac{-\ln\cM_{p,p^*}(\varepsilon_n)}{L_n / \ln L_n} \le \frac{p^*}{2}\inf_{\lambda > 0} \left(\lambda + c\,\pi^{p^*} \left(\frac{a}{\lambda}\right)^{1/(p-1)}\right).
+\]
+At $p = q = 2$ ($p^* = 2$, $c = \frac{1}{2\sigma^2}$), $\inf_{\lambda > 0}(\lambda + \frac{\pi^2 a}{2\sigma^2\lambda}) = \frac{\pi\sqrt{2a}}{\sigma}$, proving~\eqref{eq:phase3_critical} (and transferring from $\varepsilon_n$ to arbitrary $\varepsilon \downarrow 0$ via $L_{n+1}/L_n \to 1$ and monotonicity of $\cM_{p,p^*}(\varepsilon)$).
+
+\emph{Part (d) (Phase~IV, $p \in (1, \infty]$, $q > p^*$).}
+\emph{Upper bound:} Using $|T_n(is/b)| \le (\frac{4}{b})^n (|s|^n + b^n)$ and $\int_\RR e^{-c|s|^q} |s|^n\,ds = \frac{2}{q} c^{-(n+1)/q}\Gamma(\frac{n+1}{q}) \le C_3 (\frac{n}{e c q})^{n/q} e^{C_4 n}$, multiplying~\eqref{eq:chebyshev_high} by $\int_\RR \varphi(s) |T_n(is/b)|\,ds$ cancels $b^{-n}$ from $|s|^n/b^n$ against $(b/2)^n$ and absorbs the $b^n$ term into $C_5^n$ (with $C_5$ depending on $a, b, c, p, q$), leaving for $n \ge n_0$:
+\[
+  |c_n|\int_\RR \varphi(s) |T_n(is/b)|\,ds \le M_0 C_5^n\, n^{-\left(\frac{1}{p^*} - \frac{1}{q}\right) n}.
+\]
+Because $\frac{1}{p^*} - \frac{1}{q} = 1 - \frac{1}{p} - \frac{1}{q} > 0$ (\texttt{phase\_iv\_iff\_inv\_sum\_lt\_one}), the high-mode series $\sum_{n=N}^\infty$ converges super-exponentially and is bounded by $\exp(-(\frac{1}{p^*} - \frac{1}{q}) N\ln N + O(N))$ for large $N$. Meanwhile the low-mode sum $\sum_{n=0}^{N-1} 2\varepsilon \int_\RR \varphi(s) |T_n(is/b)|\,ds$ is bounded by $\exp(-L + \frac{1}{q} N\ln N + O(N))$. Choosing $N := \lfloor \frac{p^* L}{\ln L} \rfloor$ makes $N\ln N = p^* L(1 - \frac{\ln\ln L}{\ln L} + O(\frac{1}{\ln L}))$, so both low and high modes are bounded by $\exp(-(1 - \frac{p^*}{q})L + O(\frac{L\ln\ln L}{\ln L}))$, proving $\liminf_{\varepsilon\downarrow 0} \frac{\ln\cM_{p,q}}{\ln\varepsilon} \ge 1 - \frac{p^*}{q}$.
+
+\emph{Matching lower bound:} Take the normalized binomial finite-difference witness $\frac{M_0}{\|\nu_{n,h}\|_{W_{p,a}}} h_{n,h}$ from~\eqref{eq:binomial_witness} with $n h = (n/a)^{1/p}$ (for $p < \infty$, or $n h = \Omega$ for $p = \infty$), so $h = a^{-1/p} n^{-1/p^*}$ (or $\Omega/n$), $\|\nu_{n,h}\|_{W_{p,a}} \le 4^n e^{C_6 n}$, and $\varepsilon_n := M_0 \sup_{[-b,b]} |h_{n,h}| / \|\nu_{n,h}\|_{W_{p,a}}$ satisfies $L_n = \frac{2}{p^*} n\ln n + O(n)$. Set $s_0 := (\frac{2n}{c q})^{1/q}$. Because $q > p^* \implies \frac{1}{q} < \frac{1}{p^*}$, we have $h(s_0 + 1) = O(n^{1/q - 1/p^*}) \to 0$, so $s_0 + 1 \le \frac{\pi}{h}$ for all large $n$. By Jordan's inequality $\sin(\frac{hs}{2}) \ge \frac{hs}{\pi}$ on $[0, \pi/h]$ and non-negativity of~\eqref{eq:binomial_rt_positive}, restricting the integral to $[s_0, s_0 + 1]$ gives
+\[
+  \frac{M_0 \int_\RR \varphi(s) (2\sin(\frac{hs}{2}))^{2n}\,ds}{\|\nu_{n,h}\|_{W_{p,a}}}
+  \ge \frac{c_1 M_0 e^{-c(s_0+1)^q} \left(\frac{2 h s_0}{\pi}\right)^{2n}}{4^n e^{C_6 n}}
+  = \exp\!\left(-2n\left(\frac{1}{p^*} - \frac{1}{q}\right)\ln n + O(n)\right).
+\]
+Dividing by $L_n = \frac{2}{p^*} n\ln n + O(n)$ yields $\frac{2n(1/p^* - 1/q)\ln n + O(n)}{(2/p^*) n\ln n + O(n)} \to 1 - \frac{p^*}{q}$. Monotonicity in $\varepsilon$ with $L_{n+1}/L_n \to 1$ completes the proof of~\eqref{eq:phase4_holder}. For $q = \infty$ ($\supp(\varphi) \subset [-S, S]$), replacing $(\frac{n}{ecq})^{n/q}$ by $(\frac{3S}{b})^n$ and choosing $N := \lfloor \frac{2 p^* L}{\ln L} \rfloor$ bounds the high modes by $\exp(-2L + o(L))$ and the low modes by $\exp(-L + O(L/\ln L))$, yielding $\cM_{p,\infty}(\varepsilon) \le 2M_0 \varepsilon^{1 - o(1)}$, while the constant shift $h \equiv \varepsilon$ (a single atom $\varepsilon \delta_0$) gives $\cM_{p,\infty}(\varepsilon) \ge \varepsilon$, proving $\alpha(p, \infty) = 1$.
+\end{proof}
+
+\begin{remark}[Even-integer Morgan-constant refinement in Phase~II]
+For even integers $p = 2k \ge 4$, replacing $g_{0,R}$ in Part~(b)(ii) by $g_0(\omega) = e^{-2^{2k-1} A\omega^{2k}}$ and taking the self-convolution $g_0 * g_0$ preserves both global real-time non-negativity and the zero-loss identity $2 A_{0,*} = A_*$; deforming $\int_\RR e^{-(w+iS)\omega} e^{-A_0\omega^{2k}}\,d\omega$ onto the steepest-descent contour through the symmetric Morgan saddle points $\omega_\pm = (\frac{S}{2k A_0})^{1/(2k-1)} e^{-i\frac{\pi}{2(2k-1)}}$ and $-\overline{\omega_\pm}$~\cite{Morgan1934} (where $-w\omega$ adds only $O(b S^{1/(2k-1)}) = o(S^{p^*})$ uniformly for $w \in [-b, b]$) indicates that the Phase~II ceiling factor $\lambda_p^{p^*}$ can be tightened to $\sin\frac{\pi}{2(p-1)}$.
+\end{remark}
+
+\begin{table}[ht]
+\centering
+\caption{Summary of the $(p, q)$ modular-nuclearity phase diagram (Theorem~\ref{thm:phase_diagram}) and Layer~2 certified finite-$n$ witness checks (\texttt{src/hp\_certify.py}, 350-dps binomial evaluation).}
+\label{tab:pq_summary}
+\footnotesize
+\begin{tabular}{@{}clll@{}}
+\toprule
+Phase & Region in $(p, q)$ & Minimax Error Law $\cM_{p,q}(\varepsilon)$ & Canonical Physical Realization \\
+\midrule
+I & $p = 1$, $a \ge 0$, $q \in (0,\infty)$ & $-\ln\cM \sim c\bigl(\frac{\beta+2a}{\pi}\bigr)^q (\ln L)^q$ & Pure KMS / BW strip widening \\
+II & $1 < p < \infty$, $\frac{1}{p}+\frac{1}{q} > 1$ & $\ln(-\ln\cM)/\ln L \to q(1 - \frac{1}{p})$ & $p=2, q=1$: $-\ln\cM \le c(4a)^{1/2} L^{1/2}$ \\
+III & $1 < p < \infty$, $\frac{1}{p}+\frac{1}{q} = 1$ & $-\ln\cM = \Theta(L / \ln L)$ & $p=q=2$: Gaussian nuc.\ + Gaussian smear \\
+IV & $1 < p \le \infty$, $\frac{1}{p}+\frac{1}{q} < 1$ & $\cM = \varepsilon^{1 - \frac{p}{(p-1)q} + o(1)}$ & $p=\infty, q=2$: exact $\alpha = \frac{1}{2}$ (compact spec.) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discrete-Lattice Grids: Zolotarev Optimality vs.\ Clausen--Catalan Penalty}
+\label{sec:lattice_runge}
+
+In lattice gauge theory and numerical many-body physics, Euclidean correlators are measured not on a continuous arc $[\theta_0, \beta-\theta_0]$ but on a finite $N$-node grid $E_N = \{\theta_1, \dots, \theta_N\} \subset [\theta_0, \beta-\theta_0]$ (typically uniform Euclidean time slices $\theta_j = \theta_0 + (j - \frac{1}{2})\frac{\beta - 2\theta_0}{N}$). Our Zolotarev--Jacobi machinery from Section~\ref{sec:zolotarev} yields an exact theory of discrete-grid sampling inside $\cK_{\mathrm{KMS}}(\beta, M_0)$, revealing a sharp, closed-form Runge efficiency penalty for uniform grids governed by the Clausen function $\Cl(x) := -\int_0^x \ln|2\sin(t/2)|\,dt = \sum_{n=1}^\infty \frac{\sin(nx)}{n^2}$ and Catalan's constant $G := \Cl(\frac{\pi}{2}) = \sum_{k=0}^\infty \frac{(-1)^k}{(2k+1)^2} \approx 0.9159655942$.
+
+For any $N$-node grid $E_N = \{\theta_1, \dots, \theta_N\} \subset [\theta_0, \beta-\theta_0]$ ($0 < \theta_0 < \beta/2$), let $B_{E_N}(z) := \prod_{j=1}^N \frac{u(z) - u(\theta_j)}{1 - \overline{u(\theta_j)} u(z)}$ be the associated disk Blaschke product vanishing on $E_N$, and define its \emph{zero-noise discretization factor}
+\begin{equation}
+\label{eq:disc_factor}
+  \delta_{\mathrm{disc}}(E_N; \theta_0) := \max_{\theta \in [\theta_0, \beta-\theta_0]} \bigl|B_{E_N}(\theta)\bigr|.
+\end{equation}
+Define the \emph{Zolotarev--Jacobi $N$-node grid} ($N = 2m$ even) $E_{2m}^{\mathrm{Zol}} := \{\theta_j^\pm\}_{j=1}^m \subset (\theta_0, \beta-\theta_0)$ as the preimages under $u(\theta) = i\tan(\frac{\pi\theta}{2\beta} - \frac{\pi}{4})$ of the symmetric Zolotarev nodes $\pm i y_j$ in~\eqref{eq:zolotarev_def}, and the \emph{uniform $N$-node midpoint grid} $E_N^{\mathrm{unif}} := \{\theta_0 + (j - \frac{1}{2})\frac{\beta - 2\theta_0}{N}\}_{j=1}^N$.
+
+\begin{theorem}[Discrete-Lattice Optimality and the Clausen--Catalan Uniform-Grid Runge Penalty]
+\label{thm:lattice_runge}
+Let $\beta > 0$, $\theta_0 \in (0, \beta/2)$, $\tilde{\theta}_0 := \frac{\pi\theta_0}{\beta} \in (0, \frac{\pi}{2})$, and $M_0 > 0$.
+\begin{enumerate}[label=(\alph*), leftmargin=2em]
+  \item \textbf{Exact Zolotarev--Jacobi optimality and critical node count:} Among all $2m$-node grids $E_{2m} \subset [\theta_0, \beta-\theta_0]$, the Zolotarev--Jacobi grid $E_{2m}^{\mathrm{Zol}}$ uniquely minimizes $\delta_{\mathrm{disc}}(E_{2m}; \theta_0)$, achieving
+  \begin{equation}
+  \label{eq:zol_disc_exact}
+    \delta_{\mathrm{disc}}(E_{2m}^{\mathrm{Zol}}; \theta_0) = \frac{\vartheta_2(0, R_{\theta_0}^{8m})}{\vartheta_3(0, R_{\theta_0}^{8m})} < 2 R_{\theta_0}^{2m},
+    \quad
+    \lim_{m \to \infty} \frac{-\ln \delta_{\mathrm{disc}}(E_{2m}^{\mathrm{Zol}}; \theta_0)}{2m} = \gamma_{\mathrm{Zol}}(\theta_0) := \frac{\pi K(\sin\tilde{\theta}_0)}{2 K(\cos\tilde{\theta}_0)}.
+  \end{equation}
+  Even at zero statistical noise ($\varepsilon = 0$), lifting $B_{E_{2m}^{\mathrm{Zol}}}$ to $S_{\beta+2\delta}$ with $\delta = 1/m$ produces genuine physical KMS pairs $f^{(1)}, f^{(2)} \in \cK_{\mathrm{KMS}}(\beta, M_0)$ agreeing identically on $E_{2m}^{\mathrm{Zol}}$ yet separated pointwise at $z = \frac{\beta}{2} + iS$ by $\Omega_{\theta_0,\beta}((m\ln(m+2))^{-1/2} R_{\theta_0}^{2m\,\omega_{\theta_0}(\frac{\beta}{2}+iS)})$ uniformly for all $S \in \RR$. Equating the leading zero-noise discretization scale $2 M_0 R_{\theta_0}^N$ to a continuum noise level $\varepsilon$ defines the heuristic sampling scale
+  \begin{equation}
+  \label{eq:ncrit_zol}
+    N_{\mathrm{crit}}^{\mathrm{Zol}}(\varepsilon; \theta_0) := \frac{\ln(2M_0/\varepsilon)}{\gamma_{\mathrm{Zol}}(\theta_0)} = \frac{2 K(\cos\tilde{\theta}_0)}{\pi K(\sin\tilde{\theta}_0)} \ln\!\left(\frac{2M_0}{\varepsilon}\right).
+  \end{equation}
+  \item \textbf{Exact closed-form Clausen--Catalan uniform-grid Runge exponent:} For the uniform Euclidean grid $E_N^{\mathrm{unif}}$, the asymptotic discretization decay rate is governed by the endpoint logarithmic potential and equals in closed form
+  \begin{equation}
+  \label{eq:clausen_unif}
+    \gamma_{\mathrm{unif}}(\theta_0) := \lim_{N \to \infty} \frac{-\ln \delta_{\mathrm{disc}}(E_N^{\mathrm{unif}}; \theta_0)}{N} = \frac{\Cl(2\tilde{\theta}_0) + \Cl(\pi - 2\tilde{\theta}_0)}{\pi - 2\tilde{\theta}_0} < \gamma_{\mathrm{Zol}}(\theta_0).
+  \end{equation}
+  \item \textbf{Exact self-dual Catalan ratio and continuum blowup:} Define the Runge efficiency penalty $\rho_{\mathrm{Runge}}(\theta_0) := \gamma_{\mathrm{Zol}}(\theta_0) / \gamma_{\mathrm{unif}}(\theta_0) > 1$ (the asymptotic factor by which uniform grids require more Euclidean slices than Zolotarev--Jacobi nodes to reach the same continuum error floor). Then:
+  \begin{enumerate}[label=(\roman*)]
+    \item At the self-dual cutoff $\theta_0 = \frac{\beta}{4}$ ($\tilde{\theta}_0 = \frac{\pi}{4}$), $\gamma_{\mathrm{Zol}}(\frac{\beta}{4}) = \frac{\pi}{2}$ and $\gamma_{\mathrm{unif}}(\frac{\beta}{4}) = \frac{4G}{\pi}$, yielding the exact Catalan ratio
+    \begin{equation}
+    \label{eq:catalan_ratio}
+      \rho_{\mathrm{Runge}}\!\left(\frac{\beta}{4}\right) = \frac{\pi^2}{8 G} \approx 1.3468852520 > \frac{4}{3}.
+    \end{equation}
+    \item In the continuum limit $\theta_0 \downarrow 0$, $\gamma_{\mathrm{unif}}(\theta_0)$ collapses linearly in $\tilde{\theta}_0$ (up to a logarithm) whereas $\gamma_{\mathrm{Zol}}(\theta_0)$ decays only logarithmically, producing the exact second-order divergence
+    \begin{equation}
+    \label{eq:continuum_blowup}
+      \rho_{\mathrm{Runge}}(\theta_0) = \frac{\pi^3}{8\,\tilde{\theta}_0\,\ln(4/\tilde{\theta}_0)\,\ln(e/\tilde{\theta}_0)}\bigl(1 + O(\tilde{\theta}_0)\bigr) \longrightarrow +\infty \qquad (\theta_0 \downarrow 0).
+    \end{equation}
+  \end{enumerate}
+  \item \textbf{Discrete-to-continuum noisy sandwich:} For any $N$-node grid $E_N \subset [\theta_0, \beta-\theta_0]$ and any $\varepsilon > 0$, define the Blaschke--Lagrange boundary Lebesgue constant
+  \[
+    \Lambda_\partial(E_N) := \sum_{j=1}^N \frac{1}{\bigl|B_{E_N \setminus \{\theta_j\}}(\theta_j)\bigr|}.
+  \]
+  Then every $h = f^{(1)} - f^{(2)}$ ($f^{(j)} \in \cK_{\mathrm{KMS}}(\beta, M_0)$) with $\max_{E_N} |h| \le \varepsilon$ satisfies
+  \begin{equation}
+  \label{eq:discrete_sandwich}
+    \sup_{\theta \in [\theta_0, \beta-\theta_0]} |h(\theta)| \le 2\varepsilon\,\Lambda_\partial(E_N) + 2 M_0\,\delta_{\mathrm{disc}}(E_N; \theta_0).
+  \end{equation}
+  Consequently, for any test function $\varphi \in L^1(\RR)$,
+  \begin{align*}
+    \cM_{\mathrm{KMS}}\bigl(\varphi; [\theta_0, \beta-\theta_0], \varepsilon, M_0\bigr)
+    &\le \cM_{\mathrm{KMS}}\bigl(\varphi; E_N, \varepsilon, M_0\bigr) \\
+    &\le \cM_{\mathrm{KMS}}\!\bigl(\varphi; [\theta_0, \beta-\theta_0], 2\varepsilon\Lambda_\partial(E_N) + 2M_0\delta_{\mathrm{disc}}(E_N), M_0\bigr).
+  \end{align*}
+  (Here $\Lambda_\partial(E_N)$ grows with $N$ while $\delta_{\mathrm{disc}}(E_N)$ decays exponentially, encoding the bias-versus-noise-amplification tradeoff of discrete sampling.)
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part (a).} Let $E_{2m} = \{\theta_1, \dots, \theta_{2m}\} \subset [\theta_0, \beta-\theta_0]$ be any $2m$-node grid (not assumed symmetric), with image $u(\theta_j) = i t_j \in [-ia, ia]$ ($t_j \in [-a, a]$). Then $B_{E_{2m}}(u) = \prod_{j=1}^{2m} \frac{u - i t_j}{1 + i t_j u}$, so along the imaginary diameter $u = it$ ($t \in [-1, 1]$),
+\[
+  B_{E_{2m}}(it) = (-1)^m \prod_{j=1}^{2m} \frac{t - t_j}{1 - t_j t} \in \RR, \qquad B_{E_{2m}}(\pm i) = (-1)^m = B_{2m}(\pm i).
+\]
+By Theorem~\ref{thm:zolotarev}(a)(i), $B_{2m}(it) = B_{E_{2m}^{\mathrm{Zol}}}(it)$ attains $2m+1$ alternating extrema at $-a = \tau_0 < \tau_1 < \dots < \tau_{2m} = a$ with $B_{2m}(i\tau_r) = (-1)^{m+r}\delta_0$ and $\delta_0 := \vartheta_2(0, R_{\theta_0}^{8m})/\vartheta_3(0, R_{\theta_0}^{8m}) \in (0, 1)$, proving~\eqref{eq:zol_disc_exact}. To prove optimality over all (possibly asymmetric) $2m$-node grids, suppose $\delta_1 := \max_{[-a,a]} |B_{E_{2m}}(it)| < \delta_0$, pick $\mu \in (1, \delta_0/\delta_1)$, and set $H(u) := B_{2m}(u) - \mu B_{E_{2m}}(u)$. On $|u| = 1$, $|\mu B_{E_{2m}}(u)| = \mu > 1 = |B_{2m}(u)|$, so by Rouch\'e's theorem $H$ has exactly $2m$ zeros in $\DD$. Yet along $u = it$, $(-1)^{m+r} H(i\tau_r) > 0$ for $r = 0, \dots, 2m$ yields at least $2m$ zeros in $(-a, a)$, while $(-1)^m H(\pm ia) > 0 > 1 - \mu = (-1)^m H(\pm i)$ yields two further zeros in $(-1, -a)$ and $(a, 1)$, giving at least $2m + 2$ zeros in $\DD$, a contradiction. To prove strict uniqueness, suppose $\delta_1 = \delta_0$ and $B_{E_{2m}} \not\equiv B_{2m}$. Factor out all common Blaschke zeros: $B_{2m} = B_c \tilde{B}_1$ and $B_{E_{2m}} = B_c \tilde{B}_2$, where $\tilde{B}_1, \tilde{B}_2$ are coprime Blaschke products of degree $d \in \{1, \dots, 2m\}$ and $\deg B_c = 2m - d$. Write $D(u) := B_{2m}(u) - B_{E_{2m}}(u) = B_c(u)\tilde{D}(u)$ with $\tilde{D} := \tilde{B}_1 - \tilde{B}_2 = N(u)/(Q_1(u) Q_2(u))$, where $\tilde{B}_j = P_j/Q_j$ ($Q_j(u) = u^d\overline{P_j(1/\bar{u})}$ nonvanishing on $\overline{\DD}$) and $N := P_1 Q_2 - P_2 Q_1 \not\equiv 0$ satisfies the anti-reciprocal identity $u^{2d}\overline{N(1/\bar{u})} = -N(u)$. Along $u = it$, $f(t) := D(it)$ obeys $(-1)^{m+r} f(\tau_r) \ge 0$ for $r = 0, \dots, 2m$, and at every interior $\tau_r$ ($1 \le r \le 2m-1$) where $f(\tau_r) = 0$ both $B_{2m}(it)$ and $B_{E_{2m}}(it)$ attain an interior extremum $\pm\delta_0$, so $f'(\tau_r) = 0$ (multiplicity at least $2$). Allocating one unit of multiplicity from each interior zero $\tau_r$ to each of its two adjacent intervals $[\tau_{r-1}, \tau_r], [\tau_r, \tau_{r+1}]$, one unit from any endpoint zero $\tau_0, \tau_{2m}$ to its adjacent interval, and one unit from an interior sign-change zero in $(\tau_{r-1}, \tau_r)$ whenever $f(\tau_{r-1}) f(\tau_r) < 0$, every one of the $2m$ intervals $[\tau_{r-1}, \tau_r]$ accounts for at least one zero without overlap, so $D$ has at least $2m$ zeros in $[-ia, ia] \subset \DD$ counted with multiplicity. Since $\deg B_c = 2m - d$ and $Q_1 Q_2$ is nonvanishing on $\overline{\DD}$, $N$ has at least $d$ zeros in $\DD$ counted with multiplicity. Let $k \ge 0$ be the multiplicity of $u = 0$ as a zero of $N$. By $u^{2d}\overline{N(1/\bar{u})} = -N(u)$, we have $\deg N \le 2d - k$, and the remaining at least $d - k$ zeros of $N$ in $\DD \setminus \{0\}$ reflect via $u \mapsto 1/\bar{u}$ to at least $d - k$ zeros of $N$ in $\CC \setminus \overline{\DD}$. Finally, since $B_{2m}(\pm i) = (-1)^m = B_{E_{2m}}(\pm i)$ and $B_c(\pm i) \ne 0$, $N(\pm i) = 0$ adds two distinct zeros on $\partial\DD$, giving at least $k + 2(d - k) + 2 = 2d - k + 2 > \deg N$ zeros for $N \not\equiv 0$, a contradiction. Thus $E_{2m} = E_{2m}^{\mathrm{Zol}}$ is the unique global minimizer.
+
+For the zero-noise physical KMS witness on $E_{2m}^{\mathrm{Zol}}$ itself, set $\delta := 1/m$, so $\kappa = \frac{\beta}{\beta + 2/m} = (1 + \frac{2}{\beta m})^{-1} \in (0, 1)$, and note that $\kappa(z + \delta) - \frac{\beta}{2} = \kappa(z - \frac{\beta}{2})$. Writing $t_j := \frac{\pi}{2\beta}(\theta_j^+ - \frac{\beta}{2}) \in (0, \frac{\pi}{4} - \frac{\tilde{\theta}_0}{2})$ and $x := \frac{\pi S}{2\beta}$, the maps $u$ and $u_\delta$ send $\theta_j^\pm \in E_{2m}^{\mathrm{Zol}}$ to $\pm i y_j = \pm i\tan(t_j)$ and $\pm i \tilde{y}_j = \pm i\tan(\kappa t_j) \in (-ia_\delta, ia_\delta)$, while sending $z = \frac{\beta}{2} + iS$ to $-\tanh(x)$ and $-\tanh(\kappa x)$. Hence $\widetilde{B}_{2m,1/m}(z) := \prod_{j=1}^m b_{\tilde{y}_j}(u_{1/m}(z))$ vanishes \emph{identically} on $E_{2m}^{\mathrm{Zol}}$ and obeys the Plancherel KMS norm bound~\eqref{eq:zolo_kms_norm} (which depends only on $m$ and $a_\delta < a$, not on the spacing of zeros), giving $C_{\mathrm{Zol}}(m, 1/m, \theta_0) = O_{\theta_0,\beta}(\sqrt{m\ln(m+2)})$. To compare $\widetilde{B}_{2m,1/m}(\frac{\beta}{2}+iS)$ with $B_{2m}(\frac{\beta}{2}+iS; \theta_0)$ uniformly across all $m$ factors and all $S \in \RR$: since $\tilde{y}_j < y_j$ and $\tanh^2(\kappa x) \le \tanh^2(x)$, the denominator ratio satisfies $\frac{1+y_j^2\tanh^2(x)}{1+\tilde{y}_j^2\tanh^2(\kappa x)} \ge 1$. For the numerator, $v \mapsto \tanh(v)/v$ is decreasing on $(0, \infty)$ so $\frac{\tanh(\kappa x)}{\tanh(x)} \ge \kappa$, while $v \mapsto \frac{v}{\sin v}$ is strictly increasing on $(0, \pi)$ and $2t_j \in (0, \frac{\pi}{2} - \tilde{\theta}_0)$, yielding for every $t \in (0, \frac{\pi}{4}-\frac{\tilde{\theta}_0}{2}]$:
+\[
+  \ln\!\left(\frac{\tan t}{\tan(\kappa t)}\right)
+  = \int_{\kappa t}^t \frac{2v}{\sin(2v)}\,\frac{dv}{v}
+  \le K_{\theta_0} \ln\!\left(\frac{1}{\kappa}\right),
+  \qquad K_{\theta_0} := \frac{\frac{\pi}{2} - \tilde{\theta}_0}{\cos\tilde{\theta}_0} > 1.
+\]
+Thus $\frac{\tan(\kappa t_j)}{\tan(t_j)} \ge \kappa^{K_{\theta_0}}$ and $\frac{\tanh(\kappa x)}{\tanh(x)} \ge \kappa > \kappa^{K_{\theta_0}}$, so $b_{\tilde{y}_j}(u_{1/m}(\frac{\beta}{2}+iS)) \ge \kappa^{2 K_{\theta_0}} b_{y_j}(u(\frac{\beta}{2}+iS))$ for every $j = 1, \dots, m$ and every $S \in \RR$. Multiplying over $j = 1, \dots, m$ and using $(1 + \frac{2}{\beta m})^m < e^{2/\beta}$ gives the uniform non-asymptotic bound (certified in \texttt{src/hp\_certify.py})
+\[
+  \widetilde{B}_{2m,1/m}\!\left(\frac{\beta}{2}+iS\right)
+  \ge \left(1 + \frac{2}{\beta m}\right)^{-2 m K_{\theta_0}} B_{2m}\!\left(\frac{\beta}{2}+iS; \theta_0\right)
+  > e^{-4 K_{\theta_0}/\beta}\, R_{\theta_0}^{2m\,\omega_{\theta_0}(\frac{\beta}{2}+iS)}.
+\]
+Dividing by $C_{\mathrm{Zol}}(m, 1/m, \theta_0) = O_{\theta_0,\beta}(\sqrt{m\ln(m+2)})$ produces physical KMS pairs separated by $\Omega_{\theta_0,\beta}((m\ln(m+2))^{-1/2} R_{\theta_0}^{2m\,\omega_{\theta_0}(\frac{\beta}{2}+iS)})$ uniformly in $S \in \RR$. Equating $2 M_0 R_{\theta_0}^N = \varepsilon$ yields~\eqref{eq:ncrit_zol}.
+
+\emph{Part (b).} Write $I := [\tilde{\theta}_0, \pi - \tilde{\theta}_0]$ of length $L_I := \pi - 2\tilde{\theta}_0$, $\tilde{\theta} := \frac{\pi\theta}{\beta} \in I$, and $\tilde{\phi} := \frac{\pi\phi}{\beta}$. Since $u(\theta) = i\tan(\frac{\tilde{\theta}}{2} - \frac{\pi}{4})$ is purely imaginary, setting $\alpha := \frac{\tilde{\phi}}{2} - \frac{\pi}{4}$ and $\gamma := \frac{\tilde{\theta}}{2} - \frac{\pi}{4}$ gives $\gamma - \alpha = \frac{\tilde{\theta}-\tilde{\phi}}{2}$ and $\cos(\gamma + \alpha) = \sin(\frac{\tilde{\theta}+\tilde{\phi}}{2})$, whence the exact trigonometric M\"obius identity
+\[
+  \left|\frac{u(\theta) - u(\phi)}{1 - \overline{u(\phi)} u(\theta)}\right|
+  = \left|\frac{\tan\gamma - \tan\alpha}{1 - \tan\alpha\tan\gamma}\right|
+  = \frac{\bigl|\sin\frac{\tilde{\theta}-\tilde{\phi}}{2}\bigr|}{\sin\frac{\tilde{\theta}+\tilde{\phi}}{2}}.
+\]
+Let $h := L_I / N$, $I_j := [\tilde{\theta}_0 + (j-1)h, \tilde{\theta}_0 + jh]$, and $\phi_j := \tilde{\theta}_0 + (j-\frac{1}{2})h$ ($j = 1, \dots, N$), and define the continuum logarithmic potential
+\[
+  U_{\mathrm{unif}}(\tilde{\theta}) := \frac{1}{L_I}\int_I \left[\ln\sin\!\left(\frac{\tilde{\theta}+\phi}{2}\right) - \ln\left|\sin\!\left(\frac{\tilde{\theta}-\phi}{2}\right)\right|\right] d\phi.
+\]
+Using $\frac{d}{dt}\Cl(t) = -\ln(2\sin\frac{t}{2})$ and $\Cl(2\pi - x) = -\Cl(x)$, evaluating the integral explicitly yields
+\[
+  (\pi - 2\tilde{\theta}_0)\,U_{\mathrm{unif}}(\tilde{\theta}) = \Cl(\tilde{\theta} - \tilde{\theta}_0) + \Cl(\pi - \tilde{\theta}_0 - \tilde{\theta}) + \Cl(\tilde{\theta} + \tilde{\theta}_0) + \Cl(\pi - \tilde{\theta} + \tilde{\theta}_0).
+\]
+Differentiating with respect to $\tilde{\theta}$ on $(\tilde{\theta}_0, \frac{\pi}{2})$ gives
+\[
+  (\pi - 2\tilde{\theta}_0)\,U'_{\mathrm{unif}}(\tilde{\theta}) = \ln\!\left(\frac{\sin\frac{\pi - \tilde{\theta}_0 - \tilde{\theta}}{2}}{\sin\frac{\tilde{\theta} - \tilde{\theta}_0}{2}}\right) + \ln\!\left(\frac{\sin\frac{\pi - \tilde{\theta} + \tilde{\theta}_0}{2}}{\sin\frac{\tilde{\theta} + \tilde{\theta}_0}{2}}\right).
+\]
+For every $\tilde{\theta} \in (\tilde{\theta}_0, \frac{\pi}{2})$, both ratios strictly exceed $1$: indeed $0 < \frac{\tilde{\theta}-\tilde{\theta}_0}{2} < \frac{\pi-\tilde{\theta}_0-\tilde{\theta}}{2} < \frac{\pi}{2}$ makes the first ratio $> 1$, and $0 < \frac{\tilde{\theta}+\tilde{\theta}_0}{2} < \frac{\pi-\tilde{\theta}+\tilde{\theta}_0}{2} < \pi - \frac{\tilde{\theta}+\tilde{\theta}_0}{2}$ makes the second ratio $> 1$. Thus $U'_{\mathrm{unif}}(\tilde{\theta}) > 0$ on $(\tilde{\theta}_0, \frac{\pi}{2})$, and by symmetry $U'_{\mathrm{unif}}(\tilde{\theta}) < 0$ on $(\frac{\pi}{2}, \pi - \tilde{\theta}_0)$. Consequently $U_{\mathrm{unif}}$ attains its unique global minimum on $I$ at the endpoints $\tilde{\theta} \in \{\tilde{\theta}_0, \pi - \tilde{\theta}_0\}$, where $\Cl(0) = \Cl(\pi) = 0$ leaves $U_{\mathrm{unif}}(\tilde{\theta}_0) = (\Cl(2\tilde{\theta}_0) + \Cl(\pi - 2\tilde{\theta}_0))/(\pi - 2\tilde{\theta}_0)$.
+
+We now prove the uniform limit $-\frac{1}{N}\ln\delta_{\mathrm{disc}}(E_N^{\mathrm{unif}}; \theta_0) \to U_{\mathrm{unif}}(\tilde{\theta}_0)$ at rate $O(\frac{\ln N}{N})$. Set $A_N(\tilde{\theta}) := \frac{1}{N}\sum_{j=1}^N \ln\sin(\frac{\tilde{\theta}+\phi_j}{2})$ and $B_N(\tilde{\theta}) := \frac{1}{N}\sum_{j=1}^N \ln|\sin(\frac{\tilde{\theta}-\phi_j}{2})|$, so that $-\frac{1}{N}\ln|B_{E_N^{\mathrm{unif}}}(\theta)| = A_N(\tilde{\theta}) - B_N(\tilde{\theta})$. Because $\frac{\tilde{\theta}+\phi}{2} \in [\tilde{\theta}_0, \pi-\tilde{\theta}_0]$ is bounded away from $0$ and $\pi$, the smooth midpoint rule yields $A_N(\tilde{\theta}) = \frac{1}{L_I}\int_I \ln\sin(\frac{\tilde{\theta}+\phi}{2})\,d\phi + O(1/N)$ uniformly on $I$. For the upper bound on $\min_I(A_N - B_N)$, evaluate at $\tilde{\theta} = \tilde{\theta}_0$: since $t \mapsto \ln\sin(t/2)$ is concave on $(0, \pi)$, Jensen's inequality on each $I_j$ gives $\frac{1}{h}\int_{I_j} \ln\sin(\frac{\phi-\tilde{\theta}_0}{2})\,d\phi \le \ln\sin(\frac{\phi_j-\tilde{\theta}_0}{2})$. Summing over $j = 1, \dots, N$ yields $B_N(\tilde{\theta}_0) \ge \frac{1}{L_I}\int_I \ln\sin(\frac{\phi-\tilde{\theta}_0}{2})\,d\phi$, hence $\min_I(A_N - B_N) \le A_N(\tilde{\theta}_0) - B_N(\tilde{\theta}_0) \le U_{\mathrm{unif}}(\tilde{\theta}_0) + O(1/N)$. For the matching uniform lower bound, take any $\tilde{\theta} \in I$ and let $j_* \in \{1, \dots, N\}$ satisfy $\tilde{\theta} \in I_{j_*}$. Because $\ln|\sin(\cdot)| \le 0$ everywhere and $t \mapsto \ln\sin(t/2)$ is strictly increasing on $(0, \pi)$, dropping the non-positive terms $j \in \{1, j_*, N\}$ and comparing $\phi_j \le \phi$ on $I_{j+1}$ for $j_* + 1 \le j \le N - 1$ (and $\phi \le \phi_j$ on $I_{j-1}$ for $2 \le j \le j_* - 1$) yields
+\[
+  B_N(\tilde{\theta})
+  \le \frac{1}{L_I}\int_{I \setminus (I_{j_*-1} \cup I_{j_*} \cup I_{j_*+1})} \ln\left|\sin\!\left(\frac{\tilde{\theta}-\phi}{2}\right)\right| d\phi
+  \le \frac{1}{L_I}\int_I \ln\left|\sin\!\left(\frac{\tilde{\theta}-\phi}{2}\right)\right| d\phi + O\!\left(\frac{\ln N}{N}\right),
+\]
+uniformly in $\tilde{\theta} \in I$ (using $\int_{|\phi-\tilde{\theta}|\le 2h} |\ln|\sin\frac{\tilde{\theta}-\phi}{2}||\,d\phi = O(h\ln(1/h))$). Therefore $A_N(\tilde{\theta}) - B_N(\tilde{\theta}) \ge U_{\mathrm{unif}}(\tilde{\theta}) - O(\frac{\ln N}{N}) \ge U_{\mathrm{unif}}(\tilde{\theta}_0) - O(\frac{\ln N}{N})$ uniformly on $I$. Combining both inequalities proves the existence and exact value of the limit~\eqref{eq:clausen_unif}. Strict inequality $\gamma_{\mathrm{unif}}(\theta_0) < \gamma_{\mathrm{Zol}}(\theta_0)$ follows from the maximin characterization of the Green equilibrium measure of the condenser $([\theta_0, \beta-\theta_0], \partial S_\beta)$: for any probability measure $\mu$ on $[\theta_0, \beta-\theta_0]$ with Green potential $U^\mu$, $\min_{[\theta_0,\beta-\theta_0]} U^\mu \le \gamma_{\mathrm{Zol}}(\theta_0)$ with equality if and only if $\mu$ is the unique equilibrium measure (whose potential is constant and equal to $\gamma_{\mathrm{Zol}}(\theta_0)$ on $[\theta_0, \beta-\theta_0]$); because $U_{\mathrm{unif}}$ is strictly non-constant, $\gamma_{\mathrm{unif}}(\theta_0) = \min U_{\mathrm{unif}} < \gamma_{\mathrm{Zol}}(\theta_0)$.
+
+\emph{Part (c).} At $\tilde{\theta}_0 = \frac{\pi}{4}$, $K(\sin\frac{\pi}{4}) = K(\cos\frac{\pi}{4})$ gives $\gamma_{\mathrm{Zol}}(\frac{\beta}{4}) = \frac{\pi}{2}$, while $\Cl(\frac{\pi}{2}) = G$ gives $\gamma_{\mathrm{unif}}(\frac{\beta}{4}) = \frac{2G}{\pi/2} = \frac{4G}{\pi}$, yielding~\eqref{eq:catalan_ratio} (with the rational lower bound $> \frac{4}{3}$ and enclosure in $(1.346, 1.348)$ certified in Layer~1 and Lean~4 via \nolinkurl{catalan_runge_ratio_gt_four_thirds}, \nolinkurl{catalan_runge_ratio_gt_1346_thousandths}, and \nolinkurl{catalan_runge_ratio_lt_1348_thousandths}). As $\tilde{\theta}_0 \downarrow 0$, we have $K(\sin\tilde{\theta}_0) = \frac{\pi}{2}(1 + O(\tilde{\theta}_0^2))$ and $K(\cos\tilde{\theta}_0) = \ln(4/\tilde{\theta}_0) + O(\tilde{\theta}_0^2 \ln(1/\tilde{\theta}_0))$, so $\gamma_{\mathrm{Zol}}(\theta_0) = \frac{\pi^2}{4\ln(4/\tilde{\theta}_0)}(1 + O(\tilde{\theta}_0^2))$. Meanwhile, expanding $\Cl(2\tilde{\theta}_0) = 2\tilde{\theta}_0(1 - \ln(2\tilde{\theta}_0)) + O(\tilde{\theta}_0^3)$ and $\Cl(\pi - 2\tilde{\theta}_0) = 2\tilde{\theta}_0\ln 2 + O(\tilde{\theta}_0^3)$ (since $\Cl'(\pi) = -\ln 2$) gives
+\[
+  \Cl(2\tilde{\theta}_0) + \Cl(\pi - 2\tilde{\theta}_0) = 2\tilde{\theta}_0\bigl(1 - \ln\tilde{\theta}_0\bigr) + O(\tilde{\theta}_0^3) = 2\tilde{\theta}_0\ln\!\left(\frac{e}{\tilde{\theta}_0}\right) + O(\tilde{\theta}_0^3),
+\]
+so $\gamma_{\mathrm{unif}}(\theta_0) = \frac{2\tilde{\theta}_0}{\pi}\ln(\frac{e}{\tilde{\theta}_0})(1 + O(\tilde{\theta}_0))$. Dividing $\gamma_{\mathrm{Zol}}$ by $\gamma_{\mathrm{unif}}$ establishes~\eqref{eq:continuum_blowup}.
+
+\emph{Part (d).} Let $L_j(z) := B_{E_N \setminus \{\theta_j\}}(z) / B_{E_N \setminus \{\theta_j\}}(\theta_j)$ be the Blaschke--Lagrange interpolants on $S_\beta$, and define $P(z) := \sum_{j=1}^N h(\theta_j) L_j(z)$ and $R(z) := h(z) - P(z)$. Since $|B_{E_N \setminus \{\theta_j\}}(z)| \le 1$ throughout $\overline{S_\beta}$ (with equality on $\partial S_\beta$), $|P(z)| \le \varepsilon\,\Lambda_\partial(E_N)$ everywhere on $\overline{S_\beta}$. Moreover, $R$ is holomorphic on $S_\beta$, vanishes at every node of $E_N$, and satisfies $|R(z)| \le 2M_0 + \varepsilon\Lambda_\partial(E_N)$ on $\partial S_\beta$ while $|B_{E_N}(z)| = 1$ on $\partial S_\beta$. By the maximum modulus principle applied to $R / B_{E_N} \in H^\infty(S_\beta)$, we obtain $|R(\theta)| \le (2M_0 + \varepsilon\Lambda_\partial(E_N))\,\delta_{\mathrm{disc}}(E_N; \theta_0)$ on $[\theta_0, \beta-\theta_0]$. Using $\delta_{\mathrm{disc}} \le 1$ and the triangle inequality (\texttt{discrete\_continuum\_sandwich}) gives
+\begin{align*}
+  |h(\theta)| \le |P(\theta)| + |R(\theta)|
+  &\le \varepsilon\Lambda_\partial(E_N)\bigl(1 + \delta_{\mathrm{disc}}(E_N;\theta_0)\bigr) + 2M_0\delta_{\mathrm{disc}}(E_N;\theta_0) \\
+  &\le 2\varepsilon\Lambda_\partial(E_N) + 2M_0\delta_{\mathrm{disc}}(E_N;\theta_0),
+\end{align*}
+proving~\eqref{eq:discrete_sandwich} and the induced minimax sandwich.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.78\textwidth,
+  height=6.0cm,
+  xlabel={Normalized UV cutoff angle $\tilde{\theta}_0 = \pi\theta_0/\beta$ (degrees)},
+  ylabel={Discretization exponent $\gamma(\theta_0)$ and Runge ratio $\rho_{\mathrm{Runge}}(\theta_0)$},
+  xmin=0, xmax=65,
+  ymin=0, ymax=8.6,
+  grid=major,
+  grid style={dashed, gray!25},
+  axis lines=left,
+  thick,
+  legend style={at={(0.98,0.97)}, anchor=north east, font=\footnotesize, fill=white, fill opacity=0.9},
+]
+  % Exact certified points for rho_Runge(theta_0)
+  \addplot[ultra thick, red!75!black, mark=*, mark size=2.2pt] coordinates {
+    (1, 8.0045)
+    (5, 3.1902)
+    (15, 1.9441)
+    (30, 1.5203)
+    (45, 1.3469)
+    (60, 1.2440)
+  };
+  \addlegendentry{Runge penalty ratio $\rho_{\mathrm{Runge}}(\theta_0) = \gamma_{\mathrm{Zol}}/\gamma_{\mathrm{unif}}$}
+
+  % Exact certified points for gamma_Zol(theta_0)
+  \addplot[thick, blue!75!black, mark=square*, mark size=2.0pt] coordinates {
+    (1, 0.4540)
+    (5, 0.6452)
+    (15, 0.9069)
+    (30, 1.2279)
+    (45, 1.5708)
+    (60, 2.0095)
+  };
+  \addlegendentry{Zolotarev--Jacobi exponent $\gamma_{\mathrm{Zol}}(\theta_0) = \frac{\pi K(\sin\tilde\theta_0)}{2K(\cos\tilde\theta_0)}$}
+
+  % Exact certified points for gamma_unif(theta_0)
+  \addplot[thick, green!55!black, dashed, mark=triangle*, mark size=2.2pt] coordinates {
+    (1, 0.0567)
+    (5, 0.2022)
+    (15, 0.4665)
+    (30, 0.8077)
+    (45, 1.1662)
+    (60, 1.6153)
+  };
+  \addlegendentry{Uniform-grid Clausen exponent $\gamma_{\mathrm{unif}}(\theta_0)$}
+
+  \node[anchor=south west, font=\footnotesize, color=red!70!black] at (axis cs:45, 1.45) {$\frac{\pi^2}{8G} \approx 1.347$};
+  \node[anchor=west, font=\footnotesize, color=red!70!black] at (axis cs:3.0, 7.6) {$\rho \to \infty$ as $\tilde\theta_0 \downarrow 0$};
+\end{axis}
+\end{tikzpicture}
+\caption{Zolotarev--Jacobi optimal discretization exponent $\gamma_{\mathrm{Zol}}(\theta_0)$, uniform-grid Clausen--Catalan exponent $\gamma_{\mathrm{unif}}(\theta_0)$, and Runge efficiency penalty $\rho_{\mathrm{Runge}}(\theta_0) = \gamma_{\mathrm{Zol}}/\gamma_{\mathrm{unif}}$ across UV cutoff angles $\tilde{\theta}_0 \in [1^\circ, 60^\circ]$ (Theorem~\ref{thm:lattice_runge}, 85-dps certified in \texttt{src/hp\_certify.py}).}
+\label{fig:runge_penalty}
+\end{figure}
+
+\begin{table}[ht]
+\centering
+\caption{Certified Zolotarev--Jacobi exponent $\gamma_{\mathrm{Zol}}(\theta_0)$, uniform-grid Clausen--Catalan exponent $\gamma_{\mathrm{unif}}(\theta_0)$, and Runge efficiency penalty $\rho_{\mathrm{Runge}}(\theta_0)$ ($\beta = \pi$, 85-dps certified in \texttt{src/hp\_certify.py}).}
+\label{tab:runge_clausen}
+\footnotesize
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$\tilde{\theta}_0$ & $\gamma_{\mathrm{Zol}}(\theta_0)$ & $\gamma_{\mathrm{unif}}(\theta_0)$ & $\rho_{\mathrm{Runge}}(\theta_0)$ & $2$nd-order asym.\ ratio \\
+\midrule
+$60^\circ$ & $2.0094593770$ & $1.6153297360$ & $1.2439933050$ & -- \\
+$45^\circ$ (self-dual) & $1.5707963268$ ($\frac{\pi}{2}$) & $1.1662436161$ ($\frac{4G}{\pi}$) & $1.3468852520$ ($\frac{\pi^2}{8G}$) & -- \\
+$30^\circ$ & $1.2278929987$ & $0.8076648680$ & $1.5203001240$ & -- \\
+$15^\circ$ & $0.9068996821$ & $0.4664974464$ & $1.9440614070$ & -- \\
+$5^\circ$ & $0.6451652795$ & $0.2022318817$ & $3.1902253690$ & -- \\
+$1^\circ$ & $0.4540257509$ & $0.0567212710$ & $8.0045059480$ & -- \\
+$10^{-6}\text{ rad}$ & $0.1622959656$ & $9.43105218\times 10^{-6}$ & $17208.68073$ & $0.9999993634$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Four-Layer Verification Architecture and Statement Concordance}
+\label{sec:verification}
+
+Every algebraic, combinatorial, rational-enclosure, and numerical claim in this monograph is certified across four independent verification layers archived at \url{https://github.com/lluiseriksson/kms-bisognano-wichmann-minimax-lean4}:
+\begin{enumerate}[label=\textbf{Layer \arabic*:}, leftmargin=4.2em]
+  \item \emph{Zero-float exact-rational verifier} (\nolinkurl{src/verify_zero_float.py}, \texttt{AST=(0,0,0)}, run under \texttt{python3 -I -O -W error}). Verifies finite-support weak duality, the exact zero-gap primal--dual certificate, affine-vs-homogeneous factor-$2$ separation, exact Zolotarev Blaschke identities and unit-circle unimodularity on Pythagorean points, the annulus positivity factor $(A-B)(x^{-1}-x)$, telescoping product bounds, exact binomial finite-difference polynomial and moment cancellation through $n = 8$, rational $(p, q)$ phase-boundary arithmetic, and Machin/Catalan enclosures proving $\frac{\pi^2}{8G} \in (\frac{1346}{1000}, \frac{1348}{1000})$.
+  \item \emph{Interval certification and tests} (\nolinkurl{src/hp_certify.py} at 85-dps \texttt{mpmath.iv} and 350-dps binomial evaluation, plus \nolinkurl{tests/test_m4_paper12.py}, 12/12 \texttt{pytest -W error} positive and negative-control tests). Certifies Tables~\ref{tab:zolotarev_persistence}--\ref{tab:runge_clausen}, the 80-digit annulus infinite-product identity~\eqref{eq:annulus_product}, the 75-digit slit Jacobi-theta identity $B_{2m}(R e^{i\phi}) = \vartheta_2(\psi/2, Q)/\vartheta_3(\psi/2, Q)$, the shifted-contour Plancherel $L^2$ quadrature bound~\eqref{eq:zolo_kms_norm}, Phase~II--IV witness convergence (including self-convolution constant cancellation and asymmetric factor-$2$ negative controls), the $\delta = 1/m$ uniform perturbation bound, and the $10^{-6}\text{ rad}$ second-order Clausen--Catalan continuum ratio ($0.9999993634$).
+  \item \emph{Pure-\texttt{Init} Lean~4.36.0 formalization} (\nolinkurl{lean/KMSMinimax12/}, executed via \nolinkurl{lean/run_lean_checks.sh} and live in GitHub Actions CI). Formally proves 31 theorem endpoints across five modules (\texttt{Basic}, \texttt{Theorem1Duality}, \texttt{Theorem2Zolotarev}, \texttt{Theorem3PhaseDiagram}, \texttt{Theorem4LatticeRunge}) under \texttt{lake build --wfail}, zero \texttt{sorry}, zero \texttt{native\_decide}, and zero \texttt{Classical.choice}; every audited endpoint lies strictly inside $\{\texttt{propext}, \texttt{Quot.sound}\}$.
+  \item \emph{Typesetting hygiene} (\nolinkurl{paper/main.tex} $\to$ \nolinkurl{paper/main.pdf}). Three-pass \texttt{pdflatex} build with zero LaTeX warnings, zero overfull or underfull boxes, and zero em-dashes.
+\end{enumerate}
+
+\begin{remark}[Concordance Boundary]
+The Lean~4.36.0 kernel certifies the exact discrete, algebraic, combinatorial, and rational-enclosure cores referenced in parentheses throughout Theorems~\ref{thm:duality}--\ref{thm:lattice_runge}. The infinite-dimensional Fenchel--Rockafellar separation, elliptic uniformization, Schwarz reflection, Cauchy contour shifts, and Bernstein--Walsh / Jordan integral estimates are proved analytically in the text and cross-verified numerically by Layer~2; full details appear in \texttt{STATEMENT\_CONCORDANCE.md}.
+\end{remark}
+
+\begin{thebibliography}{99}
+\footnotesize
+
+\bibitem{OsterwalderSchrader1973}
+K.~Osterwalder and R.~Schrader,
+\emph{Axioms for Euclidean Green's functions},
+Commun.\ Math.\ Phys.\ \textbf{31} (1973), 83--112.
+
+\bibitem{OsterwalderSchrader1975}
+K.~Osterwalder and R.~Schrader,
+\emph{Axioms for Euclidean Green's functions.~II},
+Commun.\ Math.\ Phys.\ \textbf{42} (1975), 281--305.
+
+\bibitem{BisognanoWichmann1975}
+J.~J.~Bisognano and E.~H.~Wichmann,
+\emph{On the duality condition for a Hermitian scalar field},
+J.\ Math.\ Phys.\ \textbf{16} (1975), 985--1007.
+
+\bibitem{KleinLandau1981}
+A.~Klein and L.~J.~Landau,
+\emph{Periodic Gaussian Osterwalder--Schrader positive processes and the two-sided Markov property on the circle},
+Pacific J.\ Math.\ \textbf{94} (1981), 341--367.
+
+\bibitem{FrohlichOsterwalderSeiler1983}
+J.~Fr\"ohlich, K.~Osterwalder, and E.~Seiler,
+\emph{On virtual representations of symmetric spaces and their analytic continuation},
+Ann.\ of Math.\ \textbf{118} (1983), 461--489.
+
+\bibitem{BuchholzWichmann1986}
+D.~Buchholz and E.~H.~Wichmann,
+\emph{Causal independence and the energy-level density of states in local quantum field theory},
+Commun.\ Math.\ Phys.\ \textbf{106} (1986), 321--344.
+
+\bibitem{BuchholzDAntoniLongo1990}
+D.~Buchholz, C.~D'Antoni, and R.~Longo,
+\emph{Nuclear maps and modular structures.~I. General properties},
+J.\ Funct.\ Anal.\ \textbf{88} (1990), 233--250.
+
+\bibitem{Rockafellar1970}
+R.~T.~Rockafellar,
+\emph{Convex Analysis},
+Princeton University Press, Princeton, NJ, 1970.
+
+\bibitem{EkelandTemam1999}
+I.~Ekeland and R.~T\'emam,
+\emph{Convex Analysis and Variational Problems},
+Classics in Applied Mathematics, Vol.~28, SIAM, Philadelphia, PA, 1999.
+
+\bibitem{Winkler1988}
+G.~Winkler,
+\emph{Extreme points of moment sets},
+Math.\ Oper.\ Res.\ \textbf{13} (1988), 581--587.
+
+\bibitem{MicchelliRivlin1977}
+C.~A.~Micchelli and T.~J.~Rivlin,
+\emph{A survey of optimal recovery},
+in \emph{Optimal Estimation in Approximation Theory}, Plenum Press, New York, 1977, pp.~1--54.
+
+\bibitem{Donoho1994}
+D.~L.~Donoho,
+\emph{Statistical estimation and optimal recovery},
+Ann.\ Statist.\ \textbf{22} (1994), 238--270.
+
+\bibitem{Zolotarev1877}
+E.~I.~Zolotarev,
+\emph{Application of elliptic functions to questions of functions deviating least and most from zero},
+Zap.\ Imp.\ Akad.\ Nauk St.\ Petersburg \textbf{30} (1877), 1--59.
+
+\bibitem{Akhiezer1990}
+N.~I.~Akhiezer,
+\emph{Elements of the Theory of Elliptic Functions},
+Translations of Mathematical Monographs, Vol.~79, American Mathematical Society, Providence, RI, 1990.
+
+\bibitem{Grotzsch1928}
+H.~Gr\"otzsch,
+\emph{\"Uber einige Extremalprobleme der konformen Abbildung.~I},
+Ber.\ Verh.\ S\"achs.\ Akad.\ Wiss.\ Leipzig \textbf{80} (1928), 367--376.
+
+\bibitem{Ahlfors1973}
+L.~V.~Ahlfors,
+\emph{Conformal Invariants: Topics in Geometric Function Theory},
+McGraw--Hill, New York, 1973.
+
+\bibitem{Morgan1934}
+G.~W.~Morgan,
+\emph{A note on Fourier transforms},
+J.\ London Math.\ Soc.\ \textbf{9} (1934), 187--192.
+
+\bibitem{GelfandShilov1968}
+I.~M.~Gelfand and G.~E.~Shilov,
+\emph{Generalized Functions, Vol.~2: Spaces of Fundamental and Generalized Functions},
+Academic Press, New York, 1968.
+
+\bibitem{EpsteinSchotland2008}
+C.~L.~Epstein and J.~Schotland,
+\emph{The bad truth about Laplace's transform},
+SIAM Rev.\ \textbf{50} (2008), 504--520.
+
+\bibitem{HansenLupoTantalo2019}
+M.~Hansen, A.~Lupo, and N.~Tantalo,
+\emph{Extraction of spectral densities from lattice correlators},
+Phys.\ Rev.\ D \textbf{99} (2019), 094508.
+
+\bibitem{Trefethen2020}
+L.~N.~Trefethen,
+\emph{Quantifying the ill-conditioning of analytic continuation},
+BIT Numer.\ Math.\ \textbf{60} (2020), 901--915.
+
+\bibitem{FeiYehGull2021}
+J.~Fei, C.-N.~Yeh, and E.~Gull,
+\emph{Nevanlinna analytical continuation},
+Phys.\ Rev.\ Lett.\ \textbf{126} (2021), 056402.
+
+\bibitem{HuangGullLin2023}
+Z.~Huang, E.~Gull, and L.~Lin,
+\emph{Robust analytic continuation of Green's functions via projection, pole estimation, and semidefinite relaxation},
+Phys.\ Rev.\ B \textbf{107} (2023), 075151.
+
+\bibitem{ErikssonM4Paper11}
+L.~Eriksson,
+\emph{Sharp Non-Asymptotic Barriers in Lattice Gauge Entanglement, Spectral Reconstruction, Modular Continuation, and Renormalization-Group Sampling},
+companion MIT release (2026), \url{https://github.com/lluiseriksson/gauge-entanglement-spectral-modular-rg-lean4}.
+
+\end{thebibliography}
+
+\end{document}

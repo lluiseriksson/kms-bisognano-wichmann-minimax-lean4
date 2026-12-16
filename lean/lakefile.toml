@@ -1,0 +1,6 @@
+name = "kmsminimax12"
+version = "1.0.0"
+defaultTargets = ["KMSMinimax12"]
+
+[[lean_lib]]
+name = "KMSMinimax12"

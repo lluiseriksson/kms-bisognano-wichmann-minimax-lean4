@@ -1,0 +1,33 @@
+import KMSMinimax12
+
+#print axioms KMSMinimax12.choose_zero_right
+#print axioms KMSMinimax12.choose_eq_zero_of_lt
+#print axioms KMSMinimax12.choose_self
+#print axioms KMSMinimax12.kms_duality_split
+#print axioms KMSMinimax12.kms_weak_duality_finite
+#print axioms KMSMinimax12.affine_midpoint_error_exact
+#print axioms KMSMinimax12.affine_vs_homogeneous_factor_two
+#print axioms KMSMinimax12.theorem1_zero_gap_certificate
+#print axioms KMSMinimax12.blaschke_complement_identity
+#print axioms KMSMinimax12.blaschke_factor_strict_lt_one
+#print axioms KMSMinimax12.blaschke_strict_monotone_in_u2
+#print axioms KMSMinimax12.blaschke_unimodular_identity
+#print axioms KMSMinimax12.annulus_product_factor_identity
+#print axioms KMSMinimax12.annulus_product_factor_gt_one
+#print axioms KMSMinimax12.prodNat_le_pow
+#print axioms KMSMinimax12.telescoping_product_bound
+#print axioms KMSMinimax12.sum_choose_eq_pow_two
+#print axioms KMSMinimax12.binomial_witness_l1_norm
+#print axioms KMSMinimax12.binomial_expansion_int
+#print axioms KMSMinimax12.alternating_binomial_witness_identity
+#print axioms KMSMinimax12.legendre_conjugate_sum_one
+#print axioms KMSMinimax12.phase_iv_iff_inv_sum_lt_one
+#print axioms KMSMinimax12.phase_iii_critical_iff_inv_sum_eq_one
+#print axioms KMSMinimax12.phase_ii_subcritical_iff_inv_sum_gt_one
+#print axioms KMSMinimax12.phase_iii_gaussian_critical_point
+#print axioms KMSMinimax12.phase_iv_compact_gaussian_half
+#print axioms KMSMinimax12.landen_modulus_identity
+#print axioms KMSMinimax12.discrete_continuum_sandwich
+#print axioms KMSMinimax12.catalan_runge_ratio_gt_1346_thousandths
+#print axioms KMSMinimax12.catalan_runge_ratio_gt_four_thirds
+#print axioms KMSMinimax12.catalan_runge_ratio_lt_1348_thousandths
